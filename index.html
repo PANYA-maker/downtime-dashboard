@@ -907,15 +907,19 @@
             <div class="card-stat border-blue-500 space-y-3">
                 <div class="flex justify-between items-center border-b pb-2">
                     <span class="text-xs font-black text-blue-600 uppercase tracking-widest">🎯 วางแผน (Plan)</span>
-                    <span class="text-[9px] font-bold text-slate-400 bg-blue-50 px-2 py-0.5 rounded-full">แผนการผลิต</span>
+                    <span class="text-[9px] font-bold text-blue-600 bg-blue-50 px-2 py-0.5 rounded-full">แผนการผลิต (ฐาน 100%)</span>
                 </div>
                 <div class="grid grid-cols-2 gap-2 text-xs">
                     <div>
-                        <p class="text-[10px] text-slate-400 font-bold">จำนวนออเดอร์</p>
-                        <p id="speed-plan-orders" class="text-xl font-black text-slate-800">0</p>
+                        <p class="text-[10px] text-slate-400 font-bold">จำนวนออเดอร์แผน</p>
+                        <div class="flex items-baseline gap-1.5">
+                            <p id="speed-plan-orders" class="text-xl font-black text-slate-800">0</p>
+                            <span class="text-[10px] font-bold text-blue-600">(100%)</span>
+                        </div>
+                        <p id="speed-plan-Summary-split" class="text-[10px] font-bold text-slate-500 mt-0.5">ตามแผน: 0% | ค้าง: 0%</p>
                     </div>
                     <div>
-                        <p class="text-[10px] text-slate-400 font-bold">จำนวนเมตร</p>
+                        <p class="text-[10px] text-slate-400 font-bold">จำนวนเมตรแผน</p>
                         <p id="speed-plan-meters" class="text-xl font-black text-slate-800">0</p>
                     </div>
                     <div>
@@ -938,19 +942,21 @@
             <div class="card-stat border-emerald-500 space-y-3">
                 <div class="flex justify-between items-center border-b pb-2">
                     <span class="text-xs font-black text-emerald-600 uppercase tracking-widest">⚙️ ผลิต (Actual Production)</span>
-                    <span class="text-[9px] font-bold text-slate-400 bg-emerald-50 px-2 py-0.5 rounded-full">ผลงานผลิตจริง</span>
+                    <span id="speed-onplan-badge" class="text-[10px] font-black text-emerald-700 bg-emerald-100 px-2.5 py-0.5 rounded-full">ผลิตตามแผน: 0.0%</span>
                 </div>
                 <div class="grid grid-cols-2 gap-3 text-xs">
                     <div>
-                        <p class="text-[10px] text-slate-400 font-bold">จำนวนออเดอร์</p>
+                        <p class="text-[10px] text-slate-400 font-bold">จำนวนออเดอร์ผลิตรวม</p>
                         <p id="speed-act-orders" class="text-lg font-black text-slate-800">0</p>
-                        <p id="speed-offplan-orders" class="text-[10px] font-bold text-amber-600">(นอกแผน: 0)</p>
+                        <p id="speed-onplan-orders" class="text-[10px] font-bold text-emerald-600">ตามแผน: 0 (0.0%)</p>
+                        <p id="speed-offplan-orders" class="text-[10px] font-bold text-amber-600">(นอกแผน: 0 | 0.0%)</p>
                         <p id="speed-diff-orders" class="text-[10px] font-bold mt-0.5">Diff: 0</p>
                     </div>
                     <div>
-                        <p class="text-[10px] text-slate-400 font-bold">จำนวนเมตร</p>
+                        <p class="text-[10px] text-slate-400 font-bold">จำนวนเมตรผลิตรวม</p>
                         <p id="speed-act-meters" class="text-lg font-black text-slate-800">0</p>
-                        <p id="speed-offplan-meters" class="text-[10px] font-bold text-amber-600">(นอกแผน: 0)</p>
+                        <p id="speed-onplan-meters" class="text-[10px] font-bold text-emerald-600">ตามแผน: 0 (0.0%)</p>
+                        <p id="speed-offplan-meters" class="text-[10px] font-bold text-amber-600">(นอกแผน: 0 | 0.0%)</p>
                         <p id="speed-diff-meters" class="text-[10px] font-bold mt-0.5">Diff: 0</p>
                     </div>
                     <div>
@@ -973,20 +979,26 @@
                 </div>
             </div>
 
-            <!-- การ์ด 3: งานค้างแผน -->
+            <!-- การ์ด 3: งานค้างแผน (ไม่ได้ผลิตตามแผน) -->
             <div class="card-stat border-rose-500 space-y-3">
                 <div class="flex justify-between items-center border-b pb-2">
-                    <span class="text-xs font-black text-rose-600 uppercase tracking-widest">⏳ งานค้างแผน (Pending Plan)</span>
-                    <span class="text-[9px] font-bold text-slate-400 bg-rose-50 px-2 py-0.5 rounded-full">รอดำเนินการ</span>
+                    <span class="text-xs font-black text-rose-600 uppercase tracking-widest">⏳ ไม่ได้ผลิตตามแผน (ค้างแผน)</span>
+                    <span id="speed-pending-badge" class="text-[10px] font-black text-rose-700 bg-rose-100 px-2.5 py-0.5 rounded-full">ไม่ได้ผลิต: 0.0%</span>
                 </div>
                 <div class="space-y-2 text-xs pt-1">
                     <div class="flex justify-between items-center border-b border-slate-50 pb-1.5">
-                        <span class="text-slate-500 font-bold">จำนวนออเดอร์ค้าง</span>
-                        <span id="speed-pending-orders" class="text-xl font-black text-rose-600">0</span>
+                        <span class="text-slate-500 font-bold">ออเดอร์ไม่ได้ผลิตตามแผน</span>
+                        <div class="flex items-center gap-1.5">
+                            <span id="speed-pending-orders" class="text-xl font-black text-rose-600">0</span>
+                            <span id="speed-pending-orders-pct" class="text-[10px] font-black px-2 py-0.5 rounded-full bg-rose-100 text-rose-700">0.0% ของแผน</span>
+                        </div>
                     </div>
                     <div class="flex justify-between items-center border-b border-slate-50 pb-1.5">
                         <span class="text-slate-500 font-bold">จำนวนเมตรค้าง</span>
-                        <span id="speed-pending-meters" class="text-lg font-black text-slate-800">0</span>
+                        <div class="flex items-baseline gap-1">
+                            <span id="speed-pending-meters" class="text-lg font-black text-slate-800">0</span>
+                            <span id="speed-pending-meters-pct" class="text-[10px] font-bold text-rose-500">(0.0%)</span>
+                        </div>
                     </div>
                     <div class="flex justify-between items-center border-b border-slate-50 pb-1.5">
                         <span class="text-slate-500 font-bold">น้ำหนักค้าง</span>
@@ -1050,6 +1062,22 @@
                 </div>
             </div>
             <div class="chart-container"><canvas id="speedTrendChart"></canvas></div>
+        </div>
+
+        <!-- 3.2 กราฟแนวโน้มสัดส่วนงานจากแผน: ผลิตตามแผน vs ไม่ได้ผลิตตามแผน (% และ จำนวนออเดอร์) -->
+        <div class="bg-white p-8 rounded-3xl shadow-sm border border-slate-100">
+            <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between mb-6 gap-4">
+                <div>
+                    <h3 class="text-sm font-bold text-slate-600 uppercase tracking-widest border-l-4 border-emerald-500 pl-3">แนวโน้มงานจากแผน: ผลิตตามแผน เทียบ ไม่ได้ผลิตตามแผน (% และ จำนวนออเดอร์)</h3>
+                    <p class="text-[11px] text-slate-400 mt-1 pl-4">เปรียบเทียบสัดส่วนเปอร์เซ็นต์และจำนวนออเดอร์ที่ผลิตตามแผน, ไม่ได้ผลิตตามแผน (ค้างแผน) และงานนอกแผน</p>
+                </div>
+                <div class="flex bg-slate-100 p-1 rounded-xl">
+                    <button onclick="setSpeedPlanTrendMode('daily')" id="btn-speed-plan-trend-daily" class="view-btn active">Daily</button>
+                    <button onclick="setSpeedPlanTrendMode('weekly')" id="btn-speed-plan-trend-weekly" class="view-btn">Weekly</button>
+                    <button onclick="setSpeedPlanTrendMode('monthly')" id="btn-speed-plan-trend-monthly" class="view-btn">Monthly</button>
+                </div>
+            </div>
+            <div class="chart-container"><canvas id="speedPlanComplianceChart"></canvas></div>
         </div>
 
         <!-- 4. กราฟสัดส่วน ลักษณะ Order (วงกลม) และ ลอน (โดนัท) -->
@@ -1191,7 +1219,7 @@
     
     <script>
         Chart.register(ChartDataLabels);
-        let rawData = [], ncpData = [], shortageData = [], speedData = [], masterOpList = new Map(), stationTargetsFromSheet = new Map(), stationOperatorsMap = new Map(), masterOperators = [], charts = {}, mainTrendMode = 'daily', opTrendMode = 'daily', ncpTrendMode = 'daily', shortageTrendMode = 'daily', speedTrendMode = 'daily';
+        let rawData = [], ncpData = [], shortageData = [], speedData = [], masterOpList = new Map(), stationTargetsFromSheet = new Map(), stationOperatorsMap = new Map(), masterOperators = [], charts = {}, mainTrendMode = 'daily', opTrendMode = 'daily', ncpTrendMode = 'daily', shortageTrendMode = 'daily', speedTrendMode = 'daily', speedPlanTrendMode = 'daily';
         let ncpSelectedReasons = new Set(), ncpSelectedCombinations = new Set();
         let ncpAllReasonOptions = [], ncpAllCombinationOptions = [];
         let shortageSelectedCustomers = new Set();
@@ -3491,14 +3519,31 @@
             document.getElementById('speed-plan-deduction').textContent = `(หัก 6.25%: -${planDeduction.toLocaleString(undefined, {maximumFractionDigits: 1})} น.)`;
             document.getElementById('speed-plan-speed').textContent = planSpeed.toFixed(1) + ' ม./นาที';
 
-            // 2. การ์ด ผลิต
+            // 2. การ์ด ผลิต & สัดส่วนเทียบแผน
             const actList = filteredSpeed.filter(d => cleanStr(d.status) !== 'งานค้างแผน');
+            const onPlanList = filteredSpeed.filter(d => cleanStr(d.status) !== 'งานนอกแผน' && cleanStr(d.status) !== 'งานค้างแผน');
             const offPlanList = filteredSpeed.filter(d => cleanStr(d.status) === 'งานนอกแผน');
+            const pendingList = filteredSpeed.filter(d => cleanStr(d.status) === 'งานค้างแผน');
 
             const actOrders = actList.length;
+            const onPlanOrders = onPlanList.length;
             const offPlanOrders = offPlanList.length;
+            const pendingOrders = pendingList.length;
+
             const actMeters = actList.reduce((sum, d) => sum + d.actMeters, 0);
+            const onPlanMeters = onPlanList.reduce((sum, d) => sum + d.actMeters, 0);
             const offPlanMeters = offPlanList.reduce((sum, d) => sum + d.actMeters, 0);
+            const pendingMeters = pendingList.reduce((sum, d) => sum + d.planMeters, 0);
+
+            // คำนวณเปอร์เซ็นต์เทียบกับงานจากแผนทั้งหมด (planOrders, planMeters)
+            const onPlanOrderPct = planOrders > 0 ? (onPlanOrders / planOrders) * 100 : 0;
+            const pendingOrderPct = planOrders > 0 ? (pendingOrders / planOrders) * 100 : 0;
+            const offPlanOrderPct = planOrders > 0 ? (offPlanOrders / planOrders) * 100 : 0;
+
+            const onPlanMeterPct = planMeters > 0 ? (onPlanMeters / planMeters) * 100 : 0;
+            const pendingMeterPct = planMeters > 0 ? (pendingMeters / planMeters) * 100 : 0;
+            const offPlanMeterPct = planMeters > 0 ? (offPlanMeters / planMeters) * 100 : 0;
+
             const actRuntime = actList.reduce((sum, d) => sum + d.actRuntime, 0);
             const offPlanRuntime = offPlanList.reduce((sum, d) => sum + d.actRuntime, 0);
             const actLossTime = actList.reduce((sum, d) => sum + d.lossTime, 0);
@@ -3515,15 +3560,29 @@
             const diffSpeed = actSpeed - planSpeed;
             const diffWeight = actWeight - planWeight;
 
+            // อัปเดตสัดส่วนในการ์ดที่ 1 (วางแผน)
+            const planSplitEl = document.getElementById('speed-plan-Summary-split');
+            if (planSplitEl) {
+                planSplitEl.innerHTML = `<span class="text-emerald-600">ผลิตตามแผน: ${onPlanOrderPct.toFixed(1)}%</span> | <span class="text-rose-500">ไม่ได้ผลิต: ${pendingOrderPct.toFixed(1)}%</span>`;
+            }
+
+            // อัปเดตการ์ดที่ 2 (ผลิตจริง)
+            const onPlanBadgeEl = document.getElementById('speed-onplan-badge');
+            if (onPlanBadgeEl) onPlanBadgeEl.textContent = `ผลิตตามแผน: ${onPlanOrderPct.toFixed(1)}% (${onPlanOrders.toLocaleString()} งาน)`;
+
             document.getElementById('speed-act-orders').textContent = actOrders.toLocaleString();
-            document.getElementById('speed-offplan-orders').textContent = `(นอกแผน: ${offPlanOrders.toLocaleString()})`;
+            const onPlanOrdersEl = document.getElementById('speed-onplan-orders');
+            if (onPlanOrdersEl) onPlanOrdersEl.textContent = `ตามแผน: ${onPlanOrders.toLocaleString()} (${onPlanOrderPct.toFixed(1)}%)`;
+            document.getElementById('speed-offplan-orders').textContent = `(นอกแผน: ${offPlanOrders.toLocaleString()} | ${offPlanOrderPct.toFixed(1)}%)`;
             
             const diffOrdersEl = document.getElementById('speed-diff-orders');
             diffOrdersEl.textContent = `Diff: ${diffOrders >= 0 ? '+' : ''}${diffOrders.toLocaleString()}`;
             diffOrdersEl.className = `text-[10px] font-bold mt-0.5 ${diffOrders >= 0 ? 'text-emerald-600' : 'text-rose-500'}`;
 
             document.getElementById('speed-act-meters').textContent = actMeters.toLocaleString(undefined, {maximumFractionDigits: 1});
-            document.getElementById('speed-offplan-meters').textContent = `(นอกแผน: ${offPlanMeters.toLocaleString(undefined, {maximumFractionDigits: 1})})`;
+            const onPlanMetersEl = document.getElementById('speed-onplan-meters');
+            if (onPlanMetersEl) onPlanMetersEl.textContent = `ตามแผน: ${onPlanMeters.toLocaleString(undefined, {maximumFractionDigits: 1})} (${onPlanMeterPct.toFixed(1)}%)`;
+            document.getElementById('speed-offplan-meters').textContent = `(นอกแผน: ${offPlanMeters.toLocaleString(undefined, {maximumFractionDigits: 1})} | ${offPlanMeterPct.toFixed(1)}%)`;
             
             const diffMetersEl = document.getElementById('speed-diff-meters');
             diffMetersEl.textContent = `Diff: ${diffMeters >= 0 ? '+' : ''}${diffMeters.toLocaleString(undefined, {maximumFractionDigits: 1})}`;
@@ -3549,15 +3608,21 @@
             diffSpeedEl.textContent = `Diff: ${diffSpeed >= 0 ? '+' : ''}${diffSpeed.toFixed(1)} ม./นาที`;
             diffSpeedEl.className = `text-[11px] font-black mt-1 ${diffSpeed >= 0 ? 'text-emerald-600' : 'text-rose-500'}`;
 
-            // 3. การ์ด งานค้างแผน
-            const pendingList = filteredSpeed.filter(d => cleanStr(d.status) === 'งานค้างแผน');
-            const pendingOrders = pendingList.length;
-            const pendingMeters = pendingList.reduce((sum, d) => sum + d.planMeters, 0); 
+            // 3. การ์ด งานค้างแผน (ไม่ได้ผลิตตามแผน)
             const pendingWeight = pendingList.reduce((sum, d) => sum + d.planWeight, 0);
             const pendingTime = pendingList.reduce((sum, d) => sum + d.planRuntime, 0);   
 
+            const pendingBadgeEl = document.getElementById('speed-pending-badge');
+            if (pendingBadgeEl) pendingBadgeEl.textContent = `ไม่ได้ผลิต: ${pendingOrderPct.toFixed(1)}% (${pendingOrders.toLocaleString()} งาน)`;
+
             document.getElementById('speed-pending-orders').textContent = pendingOrders.toLocaleString();
+            const pendingOrdersPctEl = document.getElementById('speed-pending-orders-pct');
+            if (pendingOrdersPctEl) pendingOrdersPctEl.textContent = `${pendingOrderPct.toFixed(1)}% ของแผน`;
+
             document.getElementById('speed-pending-meters').textContent = pendingMeters.toLocaleString(undefined, {maximumFractionDigits: 1});
+            const pendingMetersPctEl = document.getElementById('speed-pending-meters-pct');
+            if (pendingMetersPctEl) pendingMetersPctEl.textContent = `(${pendingMeterPct.toFixed(1)}%)`;
+
             document.getElementById('speed-pending-weight').textContent = pendingWeight.toLocaleString(undefined, {maximumFractionDigits: 1}) + ' กก.';
             document.getElementById('speed-pending-time').textContent = pendingTime.toLocaleString(undefined, {maximumFractionDigits: 1}) + ' นาที';
 
@@ -3658,6 +3723,162 @@
                     },
                     scales: {
                         y: { beginAtZero: true, grace: '35%' }
+                    }
+                }
+            });
+
+            // 4.2 กราฟแนวโน้มงานจากแผน: ผลิตตามแผน เทียบ ไม่ได้ผลิตตามแผน (% และ จำนวนออเดอร์)
+            const planTrendTotal = {}, planTrendOnPlan = {}, planTrendPending = {}, planTrendOffPlan = {};
+            filteredSpeed.forEach(d => {
+                let k = speedPlanTrendMode === 'daily' ? d.isoDate : (speedPlanTrendMode === 'weekly' ? `${d.year}-W${d.weekNum.toString().padStart(2,'0')}` : `${d.year}-${d.month.toString().padStart(2,'0')}`);
+                if (!planTrendTotal[k]) {
+                    planTrendTotal[k] = 0;
+                    planTrendOnPlan[k] = 0;
+                    planTrendPending[k] = 0;
+                    planTrendOffPlan[k] = 0;
+                }
+                const stClean = cleanStr(d.status);
+                if (stClean === 'งานนอกแผน') {
+                    planTrendOffPlan[k]++;
+                } else if (stClean === 'งานค้างแผน') {
+                    planTrendTotal[k]++;
+                    planTrendPending[k]++;
+                } else {
+                    planTrendTotal[k]++;
+                    planTrendOnPlan[k]++;
+                }
+            });
+
+            const planLabs = Object.keys(planTrendTotal).sort();
+            const onPlanPctData = planLabs.map(l => planTrendTotal[l] > 0 ? (planTrendOnPlan[l] / planTrendTotal[l]) * 100 : 0);
+            const pendingPctData = planLabs.map(l => planTrendTotal[l] > 0 ? (planTrendPending[l] / planTrendTotal[l]) * 100 : 0);
+            const offPlanPctData = planLabs.map(l => planTrendTotal[l] > 0 ? (planTrendOffPlan[l] / planTrendTotal[l]) * 100 : 0);
+
+            const onPlanCntData = planLabs.map(l => planTrendOnPlan[l] || 0);
+            const pendingCntData = planLabs.map(l => planTrendPending[l] || 0);
+            const offPlanCntData = planLabs.map(l => planTrendOffPlan[l] || 0);
+            const totalPlanCntData = planLabs.map(l => planTrendTotal[l] || 0);
+
+            drawChart('speedPlanComplianceChart', {
+                type: 'line',
+                data: {
+                    labels: planLabs.map(l => (speedPlanTrendMode === 'daily' ? (speedData.find(d => d.isoDate === l)?.date || l) : l)),
+                    datasets: [
+                        {
+                            label: 'ผลิตตามแผน (% และ ออเดอร์)',
+                            data: onPlanPctData,
+                            customCounts: onPlanCntData,
+                            customTotals: totalPlanCntData,
+                            borderColor: '#10b981',
+                            borderWidth: 3,
+                            fill: true,
+                            backgroundColor: '#10b9811A',
+                            tension: 0.3,
+                            pointRadius: 5,
+                            pointBackgroundColor: '#10b981',
+                            datalabels: {
+                                display: true,
+                                align: 'top',
+                                anchor: 'center',
+                                offset: 8,
+                                color: '#047857',
+                                backgroundColor: 'rgba(236, 253, 245, 0.95)',
+                                borderColor: 'rgba(167, 243, 208, 0.9)',
+                                borderWidth: 1,
+                                borderRadius: 4,
+                                padding: { top: 2, bottom: 2, left: 5, right: 5 },
+                                font: { size: 9, weight: 'bold' },
+                                formatter: (v, ctx) => {
+                                    const cnt = ctx.dataset.customCounts[ctx.dataIndex];
+                                    return (v > 0 || cnt > 0) ? `${v.toFixed(1)}% (${cnt})` : '';
+                                }
+                            }
+                        },
+                        {
+                            label: 'ไม่ได้ผลิตตามแผน / ค้างแผน (% และ ออเดอร์)',
+                            data: pendingPctData,
+                            customCounts: pendingCntData,
+                            customTotals: totalPlanCntData,
+                            borderColor: '#f43f5e',
+                            borderWidth: 2.5,
+                            fill: false,
+                            tension: 0.3,
+                            pointRadius: 4,
+                            pointBackgroundColor: '#f43f5e',
+                            datalabels: {
+                                display: true,
+                                align: 'bottom',
+                                anchor: 'center',
+                                offset: 8,
+                                color: '#be123c',
+                                backgroundColor: 'rgba(255, 241, 242, 0.95)',
+                                borderColor: 'rgba(254, 205, 211, 0.9)',
+                                borderWidth: 1,
+                                borderRadius: 4,
+                                padding: { top: 2, bottom: 2, left: 5, right: 5 },
+                                font: { size: 9, weight: 'bold' },
+                                formatter: (v, ctx) => {
+                                    const cnt = ctx.dataset.customCounts[ctx.dataIndex];
+                                    return (v > 0 || cnt > 0) ? `${v.toFixed(1)}% (${cnt})` : '';
+                                }
+                            }
+                        },
+                        {
+                            label: 'งานนอกแผน (% เทียบแผน และ ออเดอร์)',
+                            data: offPlanPctData,
+                            customCounts: offPlanCntData,
+                            customTotals: totalPlanCntData,
+                            borderColor: '#f59e0b',
+                            borderWidth: 2,
+                            borderDash: [4, 4],
+                            fill: false,
+                            tension: 0.3,
+                            pointRadius: 3.5,
+                            pointBackgroundColor: '#f59e0b',
+                            datalabels: {
+                                display: true,
+                                align: 'top',
+                                anchor: 'center',
+                                offset: 6,
+                                color: '#b45309',
+                                backgroundColor: 'rgba(255, 251, 235, 0.92)',
+                                borderColor: 'rgba(253, 230, 138, 0.9)',
+                                borderWidth: 1,
+                                borderRadius: 4,
+                                padding: { top: 1, bottom: 1, left: 4, right: 4 },
+                                font: { size: 8, weight: 'bold' },
+                                formatter: (v, ctx) => {
+                                    const cnt = ctx.dataset.customCounts[ctx.dataIndex];
+                                    return cnt > 0 ? `${v.toFixed(1)}% (${cnt})` : '';
+                                }
+                            }
+                        }
+                    ]
+                },
+                options: {
+                    maintainAspectRatio: false,
+                    layout: {
+                        padding: { top: 32, bottom: 32, left: 16, right: 16 }
+                    },
+                    plugins: {
+                        legend: { display: true, position: 'top', labels: { boxWidth: 15, font: { size: 10 } } },
+                        tooltip: {
+                            callbacks: {
+                                label: (ctx) => {
+                                    const cnt = ctx.dataset.customCounts[ctx.dataIndex];
+                                    const tot = ctx.dataset.customTotals[ctx.dataIndex];
+                                    const pct = ctx.parsed.y.toFixed(1);
+                                    return `${ctx.dataset.label.split(' (')[0]}: ${pct}% (${cnt.toLocaleString()} ออเดอร์ / แผนรวม ${tot.toLocaleString()} ออเดอร์)`;
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grace: '25%',
+                            ticks: { callback: (v) => v + '%' }
+                        }
                     }
                 }
             });
@@ -4274,6 +4495,7 @@
         function setNcpTrendMode(m) { ncpTrendMode = m; document.querySelectorAll('#btn-ncp-trend-daily, #btn-ncp-trend-weekly, #btn-ncp-trend-monthly').forEach(b => b.classList.toggle('active', b.id === `btn-ncp-trend-${m}`)); updateNCPUI(); }
         function setShortageTrendMode(m) { shortageTrendMode = m; document.querySelectorAll('#btn-shortage-trend-daily, #btn-shortage-trend-weekly, #btn-shortage-trend-monthly').forEach(b => b.classList.toggle('active', b.id === `btn-shortage-trend-${m}`)); updateShortageUI(); }
         function setSpeedTrendMode(m) { speedTrendMode = m; document.querySelectorAll('#btn-speed-trend-daily, #btn-speed-trend-weekly, #btn-speed-trend-monthly').forEach(b => b.classList.toggle('active', b.id === `btn-speed-trend-${m}`)); updateSpeedUI(); }
+        function setSpeedPlanTrendMode(m) { speedPlanTrendMode = m; document.querySelectorAll('#btn-speed-plan-trend-daily, #btn-speed-plan-trend-weekly, #btn-speed-plan-trend-monthly').forEach(b => b.classList.toggle('active', b.id === `btn-speed-plan-trend-${m}`)); updateSpeedUI(); }
         
         window.onload = () => { setDefaultDates(); syncData(); };
 
