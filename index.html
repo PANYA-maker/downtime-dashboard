@@ -121,6 +121,9 @@
                     <button type="button" onclick="setExecDatePreset('month')" id="btn-exec-preset-month" class="px-3 py-1.5 rounded-lg font-semibold text-slate-600 hover:text-blue-600 transition-colors">เดือนนี้</button>
                     <button type="button" onclick="setExecDatePreset('all')" id="btn-exec-preset-all" class="px-3 py-1.5 rounded-lg font-semibold text-slate-600 hover:text-blue-600 transition-colors">ทั้งหมด</button>
                 </div>
+                <button type="button" onclick="resetPageFilters('executive')" class="px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-bold rounded-xl transition-colors flex items-center gap-1" title="รีเซ็ตตัวกรอง">
+                    <span>🔄 รีเซ็ต</span>
+                </button>
                 <button type="button" onclick="runAIAnalysisAnimation()" class="px-4 py-2.5 bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 text-white text-xs font-bold rounded-xl shadow hover:shadow-md hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center gap-2">
                     <svg class="w-4 h-4 animate-spin-slow" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
                     <span>AI วิเคราะห์ใหม่</span>
@@ -415,7 +418,7 @@
                     <h3 class="text-sm sm:text-base font-bold text-slate-700 uppercase tracking-widest border-l-4 border-indigo-600 pl-3">
                         ตารางประเมินสุขภาพสถานีผลิต (Station Bottleneck Matrix)
                     </h3>
-                    <p class="text-xs text-slate-400 pl-4 mt-0.5">ภาพรวมประสิทธิภาพ 5 สถานีหลัก เปรียบเทียบ 3 มิติความสูญเสีย</p>
+                    <p class="text-xs text-slate-400 pl-4 mt-0.5">ภาพรวมประสิทธิภาพรายสถานีผลิต เปรียบเทียบ 3 มิติความสูญเสีย (คลิกตัวเลขเพื่อดูรายการเจาะลึก)</p>
                 </div>
                 <span class="text-[10px] text-slate-400 font-bold uppercase tracking-wider bg-slate-50 px-3 py-1 rounded-full">
                     คลิกที่แถวเพื่อดูรายละเอียดเจาะลึก
@@ -554,7 +557,7 @@
 
                 <div id="card-factor-other" onclick="openFactorModal('other')" class="p-4 rounded-2xl shadow-sm border border-slate-100 border-l-4 border-amber-500 space-y-3 cursor-pointer">
                     <div class="flex justify-between items-center border-b pb-2 border-slate-50">
-                        <span class="font-black text-slate-800 text-sm">OTHER</span>
+                        <span class="font-black text-slate-800 text-sm">เปลี่ยนลอน</span>
                         <span class="text-[9px] font-bold text-slate-400 bg-slate-100 px-2 py-0.5 rounded-full">ปัจจัยที่ 4</span>
                     </div>
                     <div class="grid grid-cols-2 gap-2 text-xs">
@@ -596,6 +599,7 @@
                             <button type="button" class="w-5 h-5 rounded-full bg-[#10b981] border border-white shadow hover:scale-110 transition-transform" onclick="setPresetColor('main', '#10b981')" title="สีเขียว"></button>
                             <button type="button" class="w-5 h-5 rounded-full bg-[#f59e0b] border border-white shadow hover:scale-110 transition-transform" onclick="setPresetColor('main', '#f59e0b')" title="สีส้ม"></button>
                         </div>
+                        <button type="button" onclick="resetPageFilters('main')" class="ml-auto px-2.5 py-2 bg-slate-100 hover:bg-slate-200 text-slate-600 text-[11px] font-bold rounded-xl transition-colors whitespace-nowrap" title="รีเซ็ตตัวกรอง">🔄 รีเซ็ต</button>
                     </div>
                 </div>
             </div>
@@ -615,7 +619,7 @@
             <div class="bg-white p-8 rounded-3xl shadow-sm border border-slate-100"><h3 class="text-center text-[10px] font-bold text-slate-400 uppercase mb-8 tracking-[0.2em]">TOP 5 OPERATORS (นาที/ครั้ง)</h3><div id="top-operators-list" class="space-y-4"></div></div>
         </div>
         <div class="bg-white rounded-3xl shadow-sm border border-slate-100 overflow-hidden mb-12">
-            <div class="p-5 bg-slate-50/50 border-b flex justify-between items-center"><h3 class="font-bold text-slate-600 uppercase text-[10px] tracking-widest">ประวัติรายการหยุดเครื่อง</h3><span id="main-badge-count" class="text-[10px] bg-blue-100 text-blue-700 px-4 py-1.5 rounded-full font-bold">0 รายการ</span></div>
+            <div class="p-5 bg-slate-50/50 border-b flex flex-wrap justify-between items-center gap-2"><h3 class="font-bold text-slate-600 uppercase text-[10px] tracking-widest">ประวัติรายการหยุดเครื่อง</h3><div class="flex items-center gap-2"><span id="main-badge-count" class="text-[10px] bg-blue-100 text-blue-700 px-4 py-1.5 rounded-full font-bold">0 รายการ</span><button type="button" id="btn-main-show-all" onclick="toggleTableShowAll('main')" class="hidden text-[10px] bg-slate-800 hover:bg-slate-900 text-white px-3 py-1.5 rounded-full font-bold transition-colors">ดูทั้งหมด</button></div></div>
             <div class="table-responsive"><table class="w-full text-left"><thead class="bg-white border-b sticky top-0"><tr class="text-[10px] font-bold text-slate-400 uppercase"><th class="p-5">วันที่/กะ</th><th class="p-5">MC/Station</th><th class="p-5">ปัญหา</th><th class="p-5 text-center">นาที</th><th class="p-5">พนักงาน</th></tr></thead><tbody id="main-table-body" class="text-xs text-slate-600"></tbody></table></div>
         </div>
     </div>
@@ -657,6 +661,7 @@
                             <button type="button" class="w-4 h-4 rounded-full bg-[#10b981] border border-white shadow hover:scale-110 transition-transform" onclick="setPresetColor('ncp', '#10b981')" title="สีเขียว"></button>
                         </div>
                     </div>
+                    <button type="button" onclick="resetPageFilters('ncp')" class="ml-auto px-2.5 py-2 bg-slate-100 hover:bg-slate-200 text-slate-600 text-[11px] font-bold rounded-xl transition-colors whitespace-nowrap" title="รีเซ็ตตัวกรอง">🔄 รีเซ็ต</button>
                 </div>
             </div>
             <div class="lg:col-span-6">
@@ -700,7 +705,7 @@
 
         <div class="bg-white p-8 rounded-3xl shadow-sm border border-slate-100"><h3 class="text-center text-[10px] font-bold text-slate-400 uppercase mb-8 tracking-widest">NCP Performance by Station (น้ำหนัก / %NCP / Target / Diff)</h3><div id="ncp-station-list" class="space-y-6"></div></div>
         <div class="bg-white rounded-3xl shadow-sm border border-slate-100 overflow-hidden mb-12">
-            <div class="p-5 bg-slate-50 border-b"><h3 class="font-bold text-slate-600 uppercase text-[10px] tracking-widest">รายละเอียดข้อมูล NCP</h3></div>
+            <div class="p-5 bg-slate-50 border-b flex flex-wrap justify-between items-center gap-2"><h3 class="font-bold text-slate-600 uppercase text-[10px] tracking-widest">รายละเอียดข้อมูล NCP</h3><div class="flex items-center gap-2"><span id="ncp-badge-count" class="text-[10px] bg-indigo-100 text-indigo-700 px-4 py-1.5 rounded-full font-bold">0 รายการ</span><button type="button" id="btn-ncp-show-all" onclick="toggleTableShowAll('ncp')" class="hidden text-[10px] bg-slate-800 hover:bg-slate-900 text-white px-3 py-1.5 rounded-full font-bold transition-colors">ดูทั้งหมด</button></div></div>
             <div class="table-responsive"><table class="w-full text-left"><thead class="bg-white border-b sticky top-0"><tr class="text-[10px] font-bold text-slate-400 uppercase"><th class="p-5">วันที่/กะ</th><th class="p-5">PDR</th><th class="p-5">เครื่องจักร/Station Waste</th><th class="p-5">Description</th><th class="p-5">ปัญหา</th><th class="p-5 text-center">Weight NCP</th></tr></thead><tbody id="ncp-table-body" class="text-xs text-slate-600"></tbody></table></div>
         </div>
     </div>
@@ -766,6 +771,7 @@
                             <button type="button" class="w-4 h-4 rounded-full bg-[#ef4444] border border-white shadow hover:scale-110 transition-transform" onclick="setPresetColor('shortage', '#ef4444')" title="สีแดง"></button>
                             <button type="button" class="w-4 h-4 rounded-full bg-[#10b981] border border-white shadow hover:scale-110 transition-transform" onclick="setPresetColor('shortage', '#10b981')" title="สีเขียว"></button>
                         </div>
+                        <button type="button" onclick="resetPageFilters('shortage')" class="ml-auto px-2.5 py-2 bg-slate-100 hover:bg-slate-200 text-slate-600 text-[11px] font-bold rounded-xl transition-colors whitespace-nowrap" title="รีเซ็ตตัวกรอง">🔄 รีเซ็ต</button>
                     </div>
                 </div>
             </div>
@@ -858,8 +864,10 @@
 
         <div class="bg-white rounded-3xl shadow-sm border border-slate-100 overflow-hidden mb-12">
             <div class="p-5 bg-slate-50 border-b flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-                <div>
+                <div class="flex items-center gap-2 flex-wrap">
                     <h3 class="font-bold text-slate-600 uppercase text-[10px] tracking-widest">รายละเอียดข้อมูล ขาดจำนวน</h3>
+                    <span id="shortage-badge-count" class="text-[10px] bg-rose-100 text-rose-700 px-3 py-1 rounded-full font-bold">0 รายการ</span>
+                    <button type="button" id="btn-shortage-show-all" onclick="toggleTableShowAll('shortage')" class="hidden text-[10px] bg-slate-800 hover:bg-slate-900 text-white px-3 py-1 rounded-full font-bold transition-colors">ดูทั้งหมด</button>
                 </div>
                 
                 <div class="flex flex-wrap gap-3 w-full sm:w-auto">
@@ -904,10 +912,10 @@
         <!-- 1. การ์ดสรุป 3 การ์ด (วางแผน, ผลิต, งานค้างแผน) -->
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
             <!-- การ์ด 1: วางแผน -->
-            <div class="card-stat border-blue-500 space-y-3">
+            <div onclick="filterSpeedByCard('all')" class="card-stat border-blue-500 space-y-3 cursor-pointer hover:border-blue-600 transition-all" title="คลิกเพื่อแสดงรายการทั้งหมดในตาราง">
                 <div class="flex justify-between items-center border-b pb-2">
                     <span class="text-xs font-black text-blue-600 uppercase tracking-widest">🎯 วางแผน (Plan)</span>
-                    <span class="text-[9px] font-bold text-blue-600 bg-blue-50 px-2 py-0.5 rounded-full">แผนการผลิต (ฐาน 100%)</span>
+                    <span class="text-[9px] font-bold text-blue-600 bg-blue-50 px-2 py-0.5 rounded-full">แผนการผลิต (ฐาน 100%) 🔍</span>
                 </div>
                 <div class="grid grid-cols-2 gap-2 text-xs">
                     <div>
@@ -939,10 +947,10 @@
             </div>
 
             <!-- การ์ด 2: ผลิต -->
-            <div class="card-stat border-emerald-500 space-y-3">
+            <div onclick="filterSpeedByCard('onplan')" class="card-stat border-emerald-500 space-y-3 cursor-pointer hover:border-emerald-600 transition-all" title="คลิกเพื่อกรองดูออเดอร์ที่ผลิตตามแผน">
                 <div class="flex justify-between items-center border-b pb-2">
                     <span class="text-xs font-black text-emerald-600 uppercase tracking-widest">⚙️ ผลิต (Actual Production)</span>
-                    <span id="speed-onplan-badge" class="text-[10px] font-black text-emerald-700 bg-emerald-100 px-2.5 py-0.5 rounded-full">ผลิตตามแผน: 0.0%</span>
+                    <span id="speed-onplan-badge" class="text-[10px] font-black text-emerald-700 bg-emerald-100 px-2.5 py-0.5 rounded-full">ผลิตตามแผน: 0.0% 🔍</span>
                 </div>
                 <div class="grid grid-cols-2 gap-3 text-xs">
                     <div>
@@ -980,10 +988,10 @@
             </div>
 
             <!-- การ์ด 3: งานค้างแผน (ไม่ได้ผลิตตามแผน) -->
-            <div class="card-stat border-rose-500 space-y-3">
+            <div id="speed-card-pending" onclick="filterSpeedByCard('pending')" class="card-stat border-rose-500 space-y-3 cursor-pointer hover:border-rose-600 transition-all" title="คลิกเพื่อกรองดูรายการที่ไม่ได้ผลิตตามแผน (ค้างแผน)">
                 <div class="flex justify-between items-center border-b pb-2">
                     <span class="text-xs font-black text-rose-600 uppercase tracking-widest">⏳ ไม่ได้ผลิตตามแผน (ค้างแผน)</span>
-                    <span id="speed-pending-badge" class="text-[10px] font-black text-rose-700 bg-rose-100 px-2.5 py-0.5 rounded-full">ไม่ได้ผลิต: 0.0%</span>
+                    <span id="speed-pending-badge" class="text-[10px] font-black text-rose-700 bg-rose-100 px-2.5 py-0.5 rounded-full">ไม่ได้ผลิต: 0.0% 🔍</span>
                 </div>
                 <div class="space-y-2 text-xs pt-1">
                     <div class="flex justify-between items-center border-b border-slate-50 pb-1.5">
@@ -1038,15 +1046,10 @@
                 <select id="speed-filter-order-type"><option value="">ทั้งหมด</option></select>
             </div>
             <div class="lg:col-span-1">
-                <label class="text-[10px] font-bold text-slate-400 uppercase tracking-widest block mb-1">สีเส้นกราฟ</label>
+                <label class="text-[10px] font-bold text-slate-400 uppercase tracking-widest block mb-1">สีกราฟ / รีเซ็ต</label>
                 <div class="flex items-center gap-1.5">
-                    <input type="color" id="speed-chart-color" value="#2563eb" class="h-[42px] w-12 p-1 cursor-pointer rounded-xl border border-slate-200">
-                    <div class="flex flex-col gap-1">
-                        <div class="flex gap-0.5">
-                            <button type="button" class="w-4 h-4 rounded-full bg-[#2563eb] border border-white shadow hover:scale-110 transition-transform" onclick="setPresetColor('speed', '#2563eb')" title="สีหลัก"></button>
-                            <button type="button" class="w-4 h-4 rounded-full bg-[#10b981] border border-white shadow hover:scale-110 transition-transform" onclick="setPresetColor('speed', '#10b981')" title="สีเขียว"></button>
-                        </div>
-                    </div>
+                    <input type="color" id="speed-chart-color" value="#2563eb" class="h-[42px] w-10 p-1 cursor-pointer rounded-xl border border-slate-200">
+                    <button type="button" onclick="resetPageFilters('speed')" class="px-2 py-2 bg-slate-100 hover:bg-slate-200 text-slate-600 text-[10px] font-bold rounded-xl transition-colors whitespace-nowrap" title="รีเซ็ตตัวกรอง">🔄</button>
                 </div>
             </div>
         </div>
@@ -1093,10 +1096,13 @@
         </div>
 
         <!-- 5. ตารางข้อมูลทั้งหมดสำหรับ Speed -->
-        <div class="bg-white rounded-3xl shadow-sm border border-slate-100 overflow-hidden mb-12">
-            <div class="p-5 bg-slate-50 border-b flex justify-between items-center">
+        <div id="speed-table-section" class="bg-white rounded-3xl shadow-sm border border-slate-100 overflow-hidden mb-12">
+            <div class="p-5 bg-slate-50 border-b flex flex-wrap justify-between items-center gap-2">
                 <h3 class="font-bold text-slate-600 uppercase text-[10px] tracking-widest">รายละเอียดข้อมูล Speed การผลิต</h3>
-                <span id="speed-badge-count" class="text-[10px] bg-blue-100 text-blue-700 px-4 py-1.5 rounded-full font-bold">0 รายการ</span>
+                <div class="flex items-center gap-2">
+                    <span id="speed-badge-count" class="text-[10px] bg-blue-100 text-blue-700 px-4 py-1.5 rounded-full font-bold">0 รายการ</span>
+                    <button type="button" id="btn-speed-show-all" onclick="toggleTableShowAll('speed')" class="hidden text-[10px] bg-slate-800 hover:bg-slate-900 text-white px-3 py-1.5 rounded-full font-bold transition-colors">ดูทั้งหมด</button>
+                </div>
             </div>
             <div class="table-responsive">
                 <table class="w-full text-left">
@@ -1135,10 +1141,11 @@
                     <select id="station-filter-shift"><option value="">ทั้งหมด</option></select>
                 </div>
             </div>
-            <div class="flex items-center lg:justify-end justify-start">
+            <div class="flex items-center lg:justify-end justify-start gap-2">
                 <span class="text-xs font-semibold text-slate-500 bg-blue-50/50 px-4 py-2 rounded-xl border border-blue-100/30">
                     รายงานเปรียบเทียบเป้าหมายรายสถานีผลิต (Target Compliance)
                 </span>
+                <button type="button" onclick="resetPageFilters('station-analysis')" class="px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-bold rounded-xl transition-colors whitespace-nowrap" title="รีเซ็ตตัวกรอง">🔄 รีเซ็ต</button>
             </div>
         </div>
 
@@ -1231,9 +1238,22 @@
         
         const colorPalette = ['#2563eb', '#f43f5e', '#f59e0b', '#10b981', '#8b5cf6', '#ec4899', '#64748b'];
         
-        const ncpTargets = { "": 2.00, "single c": 0.70, "single b": 0.20, "double": 0.55, "dryend": 0.40, "stacker": 0.15 };
+        let tableShowAll = { main: false, ncp: false, shortage: false, speed: false };
+        function toggleTableShowAll(page) {
+            tableShowAll[page] = !tableShowAll[page];
+            updateCurrentPage();
+        }
+        function formatFactorDisplay(f) {
+            if (!f) return '-';
+            return cleanStr(f) === 'other' ? 'เปลี่ยนลอน' : f;
+        }
+        function normFactor(f) {
+            return cleanStr(f).replace(/\s+/g, '');
+        }
+
+        const ncpTargets = { "": 2.00, "single c": 0.70, "single b": 0.20, "double": 0.55, "dryend": 0.40, "stacker": 0.15, "other": 0.00 };
         const downtimeTargets = { "": 6.25, "machine": 2.50, "material": 0.90, "man/method": 1.60, "other": 1.25 };
-        const downtimeStationTargets = { "single c": 0.63, "single b": 0.28, "double": 0.48, "dryend": 0.14, "stacker": 0.07 };
+        const downtimeStationTargets = { "single c": 0.63, "single b": 0.28, "double": 0.48, "dryend": 0.14, "stacker": 0.07, "other": 1.25 };
         const shortageStationTargets = { "": 15.00, "single c": 4.20, "single b": 1.00, "double": 4.20, "dryend": 4.40, "stacker": 1.10, "other": 0.10 };
 
         function toggleShortageGroupDropdown(show) { const dropdown = document.getElementById('shortage-group-dropdown'); dropdown.style.display = show ? 'block' : 'none'; }
@@ -1412,15 +1432,16 @@
             stationOperatorsMap.clear();
             masterOperators = [];
 
-            text.split(/\r?\n/).slice(1).forEach(line => { 
-                const c = line.split(/,(?=(?:(?:[^"]*"){2})*[^"]*$)/); 
-                if (c.length < 5) return; 
-                const name = c[0] ? c[0].trim().replace(/"/g, '') : ''; 
-                const mc = c[1] ? c[1].trim().replace(/"/g, '') : '';
-                const station = c[2] ? c[2].trim().replace(/"/g, '') : '';
-                const shift = c[3] ? c[3].trim().replace(/"/g, '') : '';
-                const img = c[4] ? transformGDriveLink(c[4].trim().replace(/"/g, '')) : '';
-                const stationWaste = c[5] ? c[5].trim().replace(/"/g, '') : '';
+            const rows = parseCSVText(text);
+            rows.slice(1).forEach(c => { 
+                if (!c || c.length < 5) return; 
+                const cl = (v) => v ? v.trim().replace(/^"+|"+$/g, '') : '';
+                const name = cl(c[0]); 
+                const mc = cl(c[1]);
+                const station = cl(c[2]);
+                const shift = cl(c[3]);
+                const img = c[4] ? transformGDriveLink(cl(c[4])) : '';
+                const stationWaste = c[5] ? cl(c[5]) : '';
                 
                 if (name) {
                     masterOpList.set(name, img);
@@ -1432,8 +1453,8 @@
                     }
                 }
                 if (c.length >= 7) {
-                    const rawStation = c[2] ? c[2].trim().replace(/"/g, '') : '';
-                    const rawTarget = c[6] ? c[6].trim().replace(/"/g, '') : '';
+                    const rawStation = cl(c[2]);
+                    const rawTarget = cl(c[6]);
                     if (rawStation && rawTarget) {
                         const targetVal = parseNum(rawTarget);
                         stationTargetsFromSheet.set(cleanStr(rawStation), targetVal);
@@ -1446,10 +1467,10 @@
         }
         
         function parseDowntime(text) { 
-            rawData = text.split(/\r?\n/).slice(1).map(line => { 
-                const c = line.split(/,(?=(?:(?:[^"]*"){2})*[^"]*$)/); 
-                if (c.length < 14) return null; 
-                const cl = (v) => v ? v.trim().replace(/"/g, '') : ''; 
+            const rows = parseCSVText(text);
+            rawData = rows.slice(1).map(c => { 
+                if (!c || c.length < 14) return null; 
+                const cl = (v) => v ? v.trim().replace(/^"+|"+$/g, '') : ''; 
                 const iso = formatToISO(cl(c[0])); 
                 if (!iso) return null; 
                 const dObj = new Date(iso); 
@@ -1468,10 +1489,10 @@
         }
 
         function parseNCP(text) { 
-            ncpData = text.split(/\r?\n/).slice(1).map(line => { 
-                const c = line.split(/,(?=(?:(?:[^"]*"){2})*[^"]*$)/); 
-                if (c.length < 28) return null; 
-                const cl = (v) => v ? v.trim().replace(/"/g, '') : ''; 
+            const rows = parseCSVText(text);
+            ncpData = rows.slice(1).map(c => { 
+                if (!c || c.length < 28) return null; 
+                const cl = (v) => v ? v.trim().replace(/^"+|"+$/g, '') : ''; 
                 const iso = parseUnifiedDate(cl(c[27])); 
                 if (!iso) return null; 
                 const dObj = new Date(iso); 
@@ -1489,10 +1510,10 @@
         }
 
         function parseShortage(text) {
-            shortageData = text.split(/\r?\n/).slice(1).map(line => {
-                const c = line.split(/,(?=(?:(?:[^"]*"){2})*[^"]*$)/);
-                if (c.length < 30) return null;
-                const cl = (v) => v ? v.trim().replace(/"/g, '') : '';
+            const rows = parseCSVText(text);
+            shortageData = rows.slice(1).map(c => {
+                if (!c || c.length < 30) return null;
+                const cl = (v) => v ? v.trim().replace(/^"+|"+$/g, '') : '';
                 const rawDate = cl(c[0]);
                 const iso = parseUnifiedDate(rawDate);
                 if (!iso) return null;
@@ -1567,9 +1588,10 @@
             fillSelect('exec-filter-shift', getU(rawData, 'shift'));
             fillSelect('main-filter-mc', getU(rawData, 'machine')); 
             fillSelect('main-filter-station', getU(rawData, 'stationWaste')); 
-            fillSelect('main-filter-factor', getU(rawData, 'factor')); 
+            fillSelect('main-filter-factor', getU(rawData, 'factor').filter(x => x.toUpperCase() !== 'PM')); 
             fillSelect('main-filter-shift', getU(rawData, 'shift'));
-            fillSelect('op-select', getU(rawData, 'operator')); 
+            const allIndividualOps = [...new Set(rawData.flatMap(d => (d.operator || '').split(/[\n,]+/).map(x => x.trim())).filter(x => x && x !== 'ไม่พบพนักงาน'))].sort();
+            fillSelect('op-select', allIndividualOps); 
             fillSelect('ncp-filter-mc', getU(ncpData, 'machine')); 
             fillSelect('ncp-filter-station', getU(ncpData, 'station').filter(x => isNaN(x))); 
             fillSelect('ncp-filter-shift', getU(ncpData, 'shift'));
@@ -1669,7 +1691,19 @@
             else if (activeBtn === 'btn-station-analysis') updateStationAnalysisUI(); 
         }
         
-        function fillSelect(id, items) { const s = document.getElementById(id); const v = s.value; s.innerHTML = id === 'op-select' ? '<option value="">-- เลือกพนักงาน --</option>' : '<option value="">ทั้งหมด</option>'; items.forEach(it => { const o = document.createElement('option'); o.value = it; o.textContent = it; s.appendChild(o); }); s.value = v; }
+        function fillSelect(id, items) {
+            const s = document.getElementById(id);
+            if (!s) return;
+            const v = s.value;
+            s.innerHTML = id === 'op-select' ? '<option value="">-- เลือกพนักงาน --</option>' : '<option value="">ทั้งหมด</option>';
+            items.forEach(it => {
+                const o = document.createElement('option');
+                o.value = it;
+                o.textContent = (id === 'main-filter-factor' && cleanStr(it) === 'other') ? 'เปลี่ยนลอน' : it;
+                s.appendChild(o);
+            });
+            s.value = v;
+        }
         
         function setDefaultDates() { 
             const now = new Date(); const last7 = new Date(); last7.setDate(now.getDate()-7); const f = (d) => d.toISOString().split('T')[0]; 
@@ -1681,8 +1715,144 @@
             document.getElementById('shortage-start-date').value = f(last7); document.getElementById('shortage-end-date').value = f(now);
             document.getElementById('speed-start-date').value = f(last7); document.getElementById('speed-end-date').value = f(now);
         }
+
+        function resetPageFilters(page) {
+            const now = new Date(); const last7 = new Date(); last7.setDate(now.getDate()-7); const f = (d) => d.toISOString().split('T')[0];
+            if (page === 'executive') {
+                document.getElementById('exec-start-date').value = f(last7);
+                document.getElementById('exec-end-date').value = f(now);
+                document.getElementById('exec-filter-mc').value = '';
+                document.getElementById('exec-filter-shift').value = '';
+                setExecDatePreset('7days');
+            } else if (page === 'main') {
+                document.getElementById('main-start-date').value = f(last7);
+                document.getElementById('main-end-date').value = f(now);
+                document.getElementById('main-filter-mc').value = '';
+                document.getElementById('main-filter-station').value = '';
+                document.getElementById('main-filter-shift').value = '';
+                document.getElementById('main-filter-factor').value = '';
+                document.getElementById('main-filter-search').value = '';
+                updateMainUI();
+            } else if (page === 'ncp') {
+                document.getElementById('ncp-start-date').value = f(last7);
+                document.getElementById('ncp-end-date').value = f(now);
+                document.getElementById('ncp-filter-mc').value = '';
+                document.getElementById('ncp-filter-station').value = '';
+                document.getElementById('ncp-filter-shift').value = '';
+                document.getElementById('ncp-filter-reason-input').value = '';
+                document.getElementById('ncp-filter-comb-input').value = '';
+                ncpSelectedReasons.clear();
+                ncpSelectedCombinations.clear();
+                renderNcpReasonChips();
+                renderNcpCombChips();
+                renderNcpReasonOptions('');
+                renderNcpCombOptions('');
+                updateNCPUI();
+            } else if (page === 'shortage') {
+                document.getElementById('shortage-start-date').value = f(last7);
+                document.getElementById('shortage-end-date').value = f(now);
+                document.getElementById('shortage-filter-mc').value = '';
+                document.getElementById('shortage-filter-station').value = '';
+                document.getElementById('shortage-filter-shift').value = '';
+                document.getElementById('shortage-filter-repair').value = '';
+                document.getElementById('shortage-filter-group-input').value = '';
+                document.getElementById('shortage-filter-customer-input').value = '';
+                document.getElementById('shortage-filter-reason-input').value = '';
+                shortageSelectedGroups.clear();
+                shortageSelectedCustomers.clear();
+                shortageSelectedReasons.clear();
+                renderShortageGroupChips();
+                renderShortageCustChips();
+                renderShortageReasonChips();
+                renderShortageGroupOptions('');
+                renderShortageCustOptions('');
+                renderShortageReasonOptions('');
+                updateShortageUI();
+            } else if (page === 'speed') {
+                document.getElementById('speed-start-date').value = f(last7);
+                document.getElementById('speed-end-date').value = f(now);
+                document.getElementById('speed-filter-mc').value = '';
+                document.getElementById('speed-filter-shift').value = '';
+                document.getElementById('speed-filter-status').value = '';
+                document.getElementById('speed-filter-order-type').value = '';
+                updateSpeedUI();
+            } else if (page === 'station-analysis') {
+                document.getElementById('station-start-date').value = f(last7);
+                document.getElementById('station-end-date').value = f(now);
+                document.getElementById('station-filter-mc').value = '';
+                document.getElementById('station-filter-shift').value = '';
+                updateStationAnalysisUI();
+            }
+        }
+
+        function filterSpeedByCard(mode) {
+            const stSelect = document.getElementById('speed-filter-status');
+            if (!stSelect) return;
+            let targetVal = '';
+            if (mode === 'onplan') {
+                const matchOpt = Array.from(stSelect.options).find(o => cleanStr(o.value) === 'ผลิตตามแผน');
+                targetVal = matchOpt ? matchOpt.value : 'ผลิตตามแผน';
+            } else if (mode === 'pending') {
+                const matchOpt = Array.from(stSelect.options).find(o => cleanStr(o.value) === 'งานค้างแผน');
+                targetVal = matchOpt ? matchOpt.value : 'งานค้างแผน';
+            } else if (mode === 'offplan') {
+                const matchOpt = Array.from(stSelect.options).find(o => cleanStr(o.value) === 'งานนอกแผน');
+                targetVal = matchOpt ? matchOpt.value : 'งานนอกแผน';
+            }
+            if (mode === 'all' || cleanStr(stSelect.value) === cleanStr(targetVal)) {
+                stSelect.value = '';
+            } else {
+                stSelect.value = targetVal;
+            }
+            updateSpeedUI();
+            const tblSec = document.getElementById('speed-table-section');
+            if (tblSec) tblSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
         
         function switchPage(p) { 
+            const wasExecutive = !document.getElementById('page-executive').classList.contains('hidden');
+            if (wasExecutive && p !== 'executive') {
+                const es = document.getElementById('exec-start-date').value;
+                const ee = document.getElementById('exec-end-date').value;
+                const emc = document.getElementById('exec-filter-mc').value;
+                const esh = document.getElementById('exec-filter-shift').value;
+                const setSelectMatching = (id, val) => {
+                    const sel = document.getElementById(id);
+                    if (!sel) return;
+                    if (!val) { sel.value = ''; return; }
+                    const found = Array.from(sel.options).find(o => cleanStr(o.value) === cleanStr(val));
+                    if (found) sel.value = found.value;
+                };
+                if (p === 'main') {
+                    if (es) document.getElementById('main-start-date').value = es;
+                    if (ee) document.getElementById('main-end-date').value = ee;
+                    setSelectMatching('main-filter-mc', emc);
+                    setSelectMatching('main-filter-shift', esh);
+                } else if (p === 'ncp') {
+                    if (es) document.getElementById('ncp-start-date').value = es;
+                    if (ee) document.getElementById('ncp-end-date').value = ee;
+                    setSelectMatching('ncp-filter-mc', emc);
+                    setSelectMatching('ncp-filter-shift', esh);
+                } else if (p === 'shortage') {
+                    if (es) document.getElementById('shortage-start-date').value = es;
+                    if (ee) document.getElementById('shortage-end-date').value = ee;
+                    setSelectMatching('shortage-filter-mc', emc);
+                    setSelectMatching('shortage-filter-shift', esh);
+                } else if (p === 'speed') {
+                    if (es) document.getElementById('speed-start-date').value = es;
+                    if (ee) document.getElementById('speed-end-date').value = ee;
+                    setSelectMatching('speed-filter-mc', emc);
+                    setSelectMatching('speed-filter-shift', esh);
+                } else if (p === 'station-analysis') {
+                    if (es) document.getElementById('station-start-date').value = es;
+                    if (ee) document.getElementById('station-end-date').value = ee;
+                    setSelectMatching('station-filter-mc', emc);
+                    setSelectMatching('station-filter-shift', esh);
+                } else if (p === 'operator') {
+                    if (es) document.getElementById('op-start-date').value = es;
+                    if (ee) document.getElementById('op-end-date').value = ee;
+                }
+            }
             document.getElementById('page-executive').classList.toggle('hidden', p !== 'executive'); 
             document.getElementById('page-main').classList.toggle('hidden', p !== 'main'); 
             document.getElementById('page-ncp').classList.toggle('hidden', p !== 'ncp'); 
@@ -1700,7 +1870,48 @@
             updateCurrentPage(); 
         }
         
-        function drawChart(id, config) { const canvas = document.getElementById(id); if (!canvas) return; const ctx = canvas.getContext('2d'); if (charts[id]) charts[id].destroy(); if (config.type === 'line' && config.data.datasets[0]) { const gradient = ctx.createLinearGradient(0, 0, 0, 400); gradient.addColorStop(0, config.data.datasets[0].borderColor.replace('1)', '0.3)')); gradient.addColorStop(1, 'rgba(255, 255, 255, 0)'); config.data.datasets[0].backgroundColor = gradient; config.data.datasets[0].fill = true; config.data.datasets[0].tension = 0.4; } charts[id] = new Chart(ctx, config); }
+        function colorToRgba(col, alpha) {
+            if (!col || typeof col !== 'string') return `rgba(37, 99, 235, ${alpha})`;
+            const c = col.trim();
+            if (c.startsWith('#')) {
+                let hex = c.slice(1);
+                if (hex.length === 3) hex = hex.split('').map(x => x + x).join('');
+                if (hex.length >= 6) {
+                    const r = parseInt(hex.slice(0, 2), 16) || 0;
+                    const g = parseInt(hex.slice(2, 4), 16) || 0;
+                    const b = parseInt(hex.slice(4, 6), 16) || 0;
+                    return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+                }
+            }
+            if (c.startsWith('rgba(')) {
+                return c.replace(/,[\s]*[0-9.]+\)$/, `, ${alpha})`);
+            }
+            if (c.startsWith('rgb(')) {
+                return c.replace('rgb(', 'rgba(').replace(')', `, ${alpha})`);
+            }
+            return c;
+        }
+
+        function drawChart(id, config) {
+            const canvas = document.getElementById(id);
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            if (charts[id]) charts[id].destroy();
+            if (config.type === 'line' && Array.isArray(config.data?.datasets)) {
+                const isSingle = config.data.datasets.length === 1;
+                config.data.datasets.forEach(ds => {
+                    if (ds.fill === true || (isSingle && ds.fill === undefined)) {
+                        const gradient = ctx.createLinearGradient(0, 0, 0, 400);
+                        gradient.addColorStop(0, colorToRgba(ds.borderColor, 0.25));
+                        gradient.addColorStop(1, 'rgba(255, 255, 255, 0)');
+                        ds.backgroundColor = gradient;
+                        ds.fill = true;
+                    }
+                    if (ds.tension === undefined) ds.tension = 0.4;
+                });
+            }
+            charts[id] = new Chart(ctx, config);
+        }
 
         function setExecDatePreset(type) {
             const now = new Date();
@@ -1767,29 +1978,29 @@
             // 1. Downtime Data Calculations
             const machineShiftRuntime = {};
             rawData.forEach(d => {
-                const key = `${d.isoDate}_${d.shift}_${d.machine}`;
+                const key = `${d.isoDate}_${cleanStr(d.shift)}_${cleanStr(d.machine)}`;
                 if (!machineShiftRuntime[key] || d.runtime > machineShiftRuntime[key].runtime) {
                     machineShiftRuntime[key] = { runtime: d.runtime, pmTarget: d.pmTarget };
                 }
             });
 
             function getNetRuntime(date, shift, machine) {
-                const key = `${date}_${shift}_${machine}`;
+                const key = `${date}_${cleanStr(shift)}_${cleanStr(machine)}`;
                 const info = machineShiftRuntime[key];
                 return info ? Math.max(0, info.runtime - info.pmTarget) : 0;
             }
 
-            const fForRuntime = rawData.filter(d => (!s || d.isoDate >= s) && (!e || d.isoDate <= e) && (!mc || d.machine === mc) && (!sh || d.shift === sh));
+            const fForRuntime = rawData.filter(d => (!s || d.isoDate >= s) && (!e || d.isoDate <= e) && (!mc || cleanStr(d.machine) === cleanStr(mc)) && (!sh || cleanStr(d.shift) === cleanStr(sh)));
             const uniqueRuntimeGroups = {};
             fForRuntime.forEach(d => {
-                const key = `${d.isoDate}_${d.shift}_${d.machine}`;
+                const key = `${d.isoDate}_${cleanStr(d.shift)}_${cleanStr(d.machine)}`;
                 if (!uniqueRuntimeGroups[key]) uniqueRuntimeGroups[key] = getNetRuntime(d.isoDate, d.shift, d.machine);
             });
             const totalRuntime = Object.values(uniqueRuntimeGroups).reduce((a, b) => a + b, 0);
 
             const fDt = rawData.filter(d =>
                 (!s || d.isoDate >= s) && (!e || d.isoDate <= e) &&
-                (!mc || d.machine === mc) && (!sh || d.shift === sh) &&
+                (!mc || cleanStr(d.machine) === cleanStr(mc)) && (!sh || cleanStr(d.shift) === cleanStr(sh)) &&
                 (d.factor.toUpperCase() !== 'PM')
             );
             const totalDtMinutes = fDt.reduce((a, b) => a + b.duration, 0);
@@ -1803,7 +2014,7 @@
 
             const factorMap = {};
             fDt.forEach(d => {
-                const fKey = d.factor || 'OTHER';
+                const fKey = formatFactorDisplay(d.factor || 'OTHER');
                 factorMap[fKey] = (factorMap[fKey] || 0) + d.duration;
             });
             const sortedFactors = Object.entries(factorMap).sort((a, b) => b[1] - a[1]);
@@ -2083,22 +2294,23 @@
             document.getElementById('exec-speed-meters').textContent = `${actMeters.toLocaleString(undefined, {maximumFractionDigits: 1})} เมตร`;
             document.getElementById('exec-speed-pending').textContent = `${pendingOrders} ออเดอร์`;
 
-            // 7. Station Bottleneck Matrix (5 Stations) with Specific Clickable Elements
-            const targetStations = ['Single C', 'Single B', 'Double', 'Dryend', 'Stacker'];
+            // 7. Station Bottleneck Matrix (6 Stations including OTHER) with Specific Clickable Elements
+            const targetStations = ['Single C', 'Single B', 'Double', 'Dryend', 'Stacker', 'OTHER'];
             const matrixRows = targetStations.map(st => {
                 const cleanSt = cleanStr(st);
+                const stDisplayName = cleanSt === 'other' ? 'OTHER (เปลี่ยนลอน/อื่นๆ)' : st;
                 // Station Downtime
-                const dtEntries = fDt.filter(d => cleanStr(d.stationWaste) === cleanSt);
+                const dtEntries = fDt.filter(d => cleanSt === 'other' ? (cleanStr(d.stationWaste) === 'other' || (!d.stationWaste && cleanStr(d.factor) === 'other')) : cleanStr(d.stationWaste) === cleanSt);
                 const dtDuration = dtEntries.reduce((sum, d) => sum + d.duration, 0);
                 const stDtPercent = totalRuntime > 0 ? (dtDuration / totalRuntime) * 100 : 0;
-                const stDtTarget = getStationDowntimeTarget(st) || 6.25;
+                const stDtTarget = getStationDowntimeTarget(st) ?? 6.25;
                 const isStDtPass = stDtPercent <= stDtTarget;
 
                 // Station NCP
                 const ncpEntries = fNcpRaw.filter(d => cleanStr(d.station) === cleanSt);
                 const stNcpWeight = ncpEntries.reduce((sum, d) => sum + d.weightNcp, 0);
                 const stNcpPercent = totalConsumption > 0 ? (stNcpWeight / totalConsumption) * 100 : 0;
-                const stNcpTarget = ncpTargets[cleanSt] || 2.00;
+                const stNcpTarget = ncpTargets[cleanSt] !== undefined ? ncpTargets[cleanSt] : 2.00;
                 const isStNcpPass = stNcpPercent <= stNcpTarget;
 
                 // Station Shortage
@@ -2148,7 +2360,7 @@
                 return `
                     <tr class="hover:bg-slate-50/80 transition-colors">
                         <td class="p-4 font-black text-slate-800">
-                            <span class="text-sm block">${st}</span>
+                            <span class="text-sm block">${stDisplayName}</span>
                             <span class="text-[9px] text-slate-400 font-normal">คลิกดูแต่ละส่วนด้านขวา ➔</span>
                         </td>
                         <td class="p-4">
@@ -2454,30 +2666,30 @@
             
             const machineShiftRuntime = {};
             rawData.forEach(d => {
-                const key = `${d.isoDate}_${d.shift}_${d.machine}`;
+                const key = `${d.isoDate}_${cleanStr(d.shift)}_${cleanStr(d.machine)}`;
                 if (!machineShiftRuntime[key] || d.runtime > machineShiftRuntime[key].runtime) {
                     machineShiftRuntime[key] = { runtime: d.runtime, pmTarget: d.pmTarget };
                 }
             });
 
             function getNetRuntime(date, shift, machine) {
-                const key = `${date}_${shift}_${machine}`;
+                const key = `${date}_${cleanStr(shift)}_${cleanStr(machine)}`;
                 const info = machineShiftRuntime[key];
                 return info ? Math.max(0, info.runtime - info.pmTarget) : 0;
             }
 
-            const fForRuntime = rawData.filter(d => (!s || d.isoDate >= s) && (!e || d.isoDate <= e) && (!mc || d.machine === mc) && (!sh || d.shift === sh));
+            const fForRuntime = rawData.filter(d => (!s || d.isoDate >= s) && (!e || d.isoDate <= e) && (!mc || cleanStr(d.machine) === cleanStr(mc)) && (!sh || cleanStr(d.shift) === cleanStr(sh)));
             const uniqueRuntimeGroups = {}; 
             fForRuntime.forEach(d => { 
-                const key = `${d.isoDate}_${d.shift}_${d.machine}`; 
+                const key = `${d.isoDate}_${cleanStr(d.shift)}_${cleanStr(d.machine)}`; 
                 if (!uniqueRuntimeGroups[key]) uniqueRuntimeGroups[key] = getNetRuntime(d.isoDate, d.shift, d.machine);
             });
             const totalRuntime = Object.values(uniqueRuntimeGroups).reduce((a, b) => a + b, 0);
 
             const f = rawData.filter(d => 
-                (!s || d.isoDate >= s) && (!e || d.isoDate <= e) && (!mc || d.machine === mc) && 
+                (!s || d.isoDate >= s) && (!e || d.isoDate <= e) && (!mc || cleanStr(d.machine) === cleanStr(mc)) && 
                 (!selectedStation || cleanStr(d.stationWaste) === cleanStr(selectedStation)) &&
-                (!sh || d.shift === sh) && (!fc || d.factor === fc) && (d.factor.toUpperCase() !== 'PM') && 
+                (!sh || cleanStr(d.shift) === cleanStr(sh)) && (!fc || normFactor(d.factor) === normFactor(fc)) && (d.factor.toUpperCase() !== 'PM') && 
                 (!sr || d.problem.toLowerCase().includes(sr) || d.operator.toLowerCase().includes(sr) || d.station.toLowerCase().includes(sr) || d.stationWaste.toLowerCase().includes(sr))
             );
             
@@ -2485,7 +2697,7 @@
             const totalCount = f.reduce((a, b) => a + b.stops, 0); 
             const actualPercent = totalRuntime > 0 ? (totalDowntime / totalRuntime) * 100 : 0;
             
-            let targetVal = downtimeTargets[cleanStr(fc)] || 6.25; 
+            let targetVal = downtimeTargets[normFactor(fc)] || 6.25; 
             if (selectedStation) {
                 const stationTarget = getStationDowntimeTarget(selectedStation);
                 if (stationTarget !== null) targetVal = stationTarget;
@@ -2505,7 +2717,7 @@
 
             document.getElementById('main-downtime-target-min').textContent = `Target: ${targetDowntimeMin.toLocaleString(undefined, {maximumFractionDigits: 1})} น.`;
             const diffMinEl = document.getElementById('main-downtime-diff-min');
-            diffMinEl.textContent = `Diff: ${diffMinEl > 0 ? '+' : ''}${diffDowntimeMin.toLocaleString(undefined, {maximumFractionDigits: 1})} น.`;
+            diffMinEl.textContent = `Diff: ${diffDowntimeMin > 0 ? '+' : ''}${diffDowntimeMin.toLocaleString(undefined, {maximumFractionDigits: 1})} น.`;
             diffMinEl.className = `text-sm font-black ${downtimeMinStatus.textClass}`;
 
             document.getElementById('main-target-val').textContent = `Target: ${targetVal.toFixed(2)}%`; 
@@ -2521,10 +2733,10 @@
 
             factorList.forEach(fItem => {
                 const fData = rawData.filter(d => 
-                    (!s || d.isoDate >= s) && (!e || d.isoDate <= e) && (!mc || d.machine === mc) && 
+                    (!s || d.isoDate >= s) && (!e || d.isoDate <= e) && (!mc || cleanStr(d.machine) === cleanStr(mc)) && 
                     (!selectedStation || cleanStr(d.stationWaste) === cleanStr(selectedStation)) &&
-                    (!sh || d.shift === sh) && (d.factor.toUpperCase() !== 'PM') && 
-                    cleanStr(d.factor) === cleanStr(fItem.name) &&
+                    (!sh || cleanStr(d.shift) === cleanStr(sh)) && (d.factor.toUpperCase() !== 'PM') && 
+                    normFactor(d.factor) === normFactor(fItem.name) &&
                     (!sr || d.problem.toLowerCase().includes(sr) || d.operator.toLowerCase().includes(sr) || d.station.toLowerCase().includes(sr) || d.stationWaste.toLowerCase().includes(sr))
                 );
 
@@ -2532,7 +2744,7 @@
                 const fCount = fData.reduce((a, b) => a + b.stops, 0);
                 const fPercent = totalRuntime > 0 ? (fDowntime / totalRuntime) * 100 : 0;
 
-                const fTargetVal = downtimeTargets[cleanStr(fItem.name)] || 0;
+                const fTargetVal = downtimeTargets[normFactor(fItem.name)] || 0;
                 const fTargetMin = totalRuntime * (fTargetVal / 100);
                 const fDiffPercent = fPercent - fTargetVal;
                 const fDiffMin = fDowntime - fTargetMin;
@@ -2560,8 +2772,14 @@
                     }
                 }
             });
-            document.getElementById('main-badge-count').textContent = `${f.length} รายการ`; 
-            document.getElementById('main-table-body').innerHTML = f.slice(0, 100).map(d => `<tr class="border-b hover:bg-slate-50 transition-colors"><td class="p-5"><b>${d.date}</b><br><span class="text-[9px] text-slate-400 font-bold uppercase">กะ ${d.shift} ${d.time}</span></td><td class="p-5"><span class="text-blue-600 font-bold">${d.machine}</span><br><span class="text-[9px] text-slate-400 font-bold uppercase">${d.station} | ${d.stationWaste || '-'}</span></td><td class="p-5 text-slate-600 leading-snug">${d.problem}</td><td class="p-5 text-center font-black text-rose-500">${d.duration}</td><td class="p-5 text-[9px] text-slate-400 font-bold uppercase">${d.operator}</td></tr>`).join('');
+            const mainRowsToRender = tableShowAll.main ? f : f.slice(0, 100);
+            document.getElementById('main-badge-count').textContent = f.length > 100 ? `แสดง ${mainRowsToRender.length.toLocaleString()} จาก ${f.length.toLocaleString()} รายการ` : `${f.length.toLocaleString()} รายการ`;
+            const btnMainShowAll = document.getElementById('btn-main-show-all');
+            if (btnMainShowAll) {
+                btnMainShowAll.classList.toggle('hidden', f.length <= 100);
+                btnMainShowAll.textContent = tableShowAll.main ? 'ย่อเหลือ 100 รายการ' : `ดูทั้งหมด (${f.length.toLocaleString()})`;
+            }
+            document.getElementById('main-table-body').innerHTML = mainRowsToRender.map(d => `<tr class="border-b hover:bg-slate-50 transition-colors"><td class="p-5"><b>${d.date}</b><br><span class="text-[9px] text-slate-400 font-bold uppercase">กะ ${d.shift} ${d.time}</span></td><td class="p-5"><span class="text-blue-600 font-bold">${d.machine}</span><br><span class="text-[9px] text-slate-400 font-bold uppercase">${d.station} | ${d.stationWaste || '-'}</span></td><td class="p-5 text-slate-600 leading-snug">${d.problem}</td><td class="p-5 text-center font-black text-rose-500">${d.duration}</td><td class="p-5 text-[9px] text-slate-400 font-bold uppercase">${d.operator}</td></tr>`).join('') || '<tr><td colspan="5" class="p-5 text-center text-slate-400">ไม่พบรายการหยุดเครื่องตามเงื่อนไขที่เลือก</td></tr>';
             
             const trendDowntime = {}; 
             const trendCount = {};
@@ -2773,7 +2991,16 @@
             document.getElementById('ncp-kpi-target').textContent = `Target: ${targetVal.toFixed(2)}%`;
             const diffEl = document.getElementById('ncp-kpi-diff'); diffEl.textContent = `Diff: ${diffVal > 0 ? '+' : ''}${diffVal.toFixed(2)}%`; diffEl.className = `text-sm font-black ${diffVal > 0 ? 'text-rose-500' : 'text-emerald-500'}`;
             
-            document.getElementById('ncp-table-body').innerHTML = [...fForNCP].sort((a,b) => b.weightNcp - a.weightNcp).slice(0, 100).map(d => `<tr class="border-b hover:bg-indigo-50/30 transition-colors"><td class="p-5"><b>${d.date}</b><br><span class="text-[9px] uppercase font-bold text-slate-400">กะ ${d.shift}</span></td><td class="p-5 font-medium">${d.pdr}</td><td class="p-5 font-bold text-indigo-600">${d.machine}<br><span class="text-[9px] text-slate-400">${d.station}</span></td><td class="p-5 text-slate-600">${d.description || '-'}</td><td class="p-5 text-slate-600">${d.reasonDesc || d.problem}</td><td class="p-5 text-center font-black text-rose-500">${d.weightNcp.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}</td></tr>`).join('');
+            const sortedNcpList = [...fForNCP].sort((a,b) => b.weightNcp - a.weightNcp);
+            const ncpRowsToRender = tableShowAll.ncp ? sortedNcpList : sortedNcpList.slice(0, 100);
+            const ncpBadgeEl = document.getElementById('ncp-badge-count');
+            if (ncpBadgeEl) ncpBadgeEl.textContent = sortedNcpList.length > 100 ? `แสดง ${ncpRowsToRender.length.toLocaleString()} จาก ${sortedNcpList.length.toLocaleString()} รายการ` : `${sortedNcpList.length.toLocaleString()} รายการ`;
+            const btnNcpShowAll = document.getElementById('btn-ncp-show-all');
+            if (btnNcpShowAll) {
+                btnNcpShowAll.classList.toggle('hidden', sortedNcpList.length <= 100);
+                btnNcpShowAll.textContent = tableShowAll.ncp ? 'ย่อเหลือ 100 รายการ' : `ดูทั้งหมด (${sortedNcpList.length.toLocaleString()})`;
+            }
+            document.getElementById('ncp-table-body').innerHTML = ncpRowsToRender.map(d => `<tr class="border-b hover:bg-indigo-50/30 transition-colors"><td class="p-5"><b>${d.date}</b><br><span class="text-[9px] uppercase font-bold text-slate-400">กะ ${d.shift}</span></td><td class="p-5 font-medium">${d.pdr}</td><td class="p-5 font-bold text-indigo-600">${d.machine}<br><span class="text-[9px] text-slate-400">${d.station}</span></td><td class="p-5 text-slate-600">${d.description || '-'}</td><td class="p-5 text-slate-600">${d.reasonDesc || d.problem}</td><td class="p-5 text-center font-black text-rose-500">${d.weightNcp.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}</td></tr>`).join('') || '<tr><td colspan="6" class="p-5 text-center text-slate-400">ไม่พบข้อมูล NCP ตามเงื่อนไขที่เลือก</td></tr>';
             
             const reasonMap = {}; fForNCP.forEach(d => { const r = d.reasonDesc || "ไม่ระบุ"; reasonMap[r] = (reasonMap[r] || 0) + d.weightNcp; });
             const topReasons = Object.entries(reasonMap).sort((a,b) => b[1] - a[1]).slice(0, 5);
@@ -3355,7 +3582,7 @@
             document.getElementById('shortage-kpi-close-value').textContent = 'มูลค่า: ' + totalCloseValue.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2}) + ' บาท';
 
             const stationShortagePerf = {};
-            let shortageStations = ['Single C', 'Single B', 'Double', 'Dryend', 'Stacker'];
+            let shortageStations = ['Single C', 'Single B', 'Double', 'Dryend', 'Stacker', 'OTHER'];
             
             if (st) {
                 const matched = shortageStations.find(s => cleanStr(s) === cleanStr(st));
@@ -3443,7 +3670,15 @@
             }).join('');
 
             const fShortageTable = shortageOrdersList;
-            document.getElementById('shortage-table-body').innerHTML = fShortageTable.slice(0, 100).map(d => {
+            const shortageRowsToRender = tableShowAll.shortage ? fShortageTable : fShortageTable.slice(0, 100);
+            const shortageBadgeEl = document.getElementById('shortage-badge-count');
+            if (shortageBadgeEl) shortageBadgeEl.textContent = fShortageTable.length > 100 ? `แสดง ${shortageRowsToRender.length.toLocaleString()} จาก ${fShortageTable.length.toLocaleString()} รายการ` : `${fShortageTable.length.toLocaleString()} รายการ`;
+            const btnShortageShowAll = document.getElementById('btn-shortage-show-all');
+            if (btnShortageShowAll) {
+                btnShortageShowAll.classList.toggle('hidden', fShortageTable.length <= 100);
+                btnShortageShowAll.textContent = tableShowAll.shortage ? 'ย่อเหลือ 100 รายการ' : `ดูทั้งหมด (${fShortageTable.length.toLocaleString()})`;
+            }
+            document.getElementById('shortage-table-body').innerHTML = shortageRowsToRender.map(d => {
                 const rate = d.repairRate || 0;
                 const currentRepairWork = d.repairWork ? d.repairWork.trim() : '';
                 let valueBaht = 0;
@@ -3974,14 +4209,21 @@
             });
 
             // 7. ตารางสรุปข้อมูลทั้งหมดของ Speed
-            document.getElementById('speed-badge-count').textContent = `${filteredSpeed.length.toLocaleString()} รายการ`;
+            const speedRowsToRender = tableShowAll.speed ? filteredSpeed : filteredSpeed.slice(0, 100);
+            document.getElementById('speed-badge-count').textContent = filteredSpeed.length > 100 ? `แสดง ${speedRowsToRender.length.toLocaleString()} จาก ${filteredSpeed.length.toLocaleString()} รายการ` : `${filteredSpeed.length.toLocaleString()} รายการ`;
+            const btnSpeedShowAll = document.getElementById('btn-speed-show-all');
+            if (btnSpeedShowAll) {
+                btnSpeedShowAll.classList.toggle('hidden', filteredSpeed.length <= 100);
+                btnSpeedShowAll.textContent = tableShowAll.speed ? 'ย่อเหลือ 100 รายการ' : `ดูทั้งหมด (${filteredSpeed.length.toLocaleString()})`;
+            }
             const tableBody = document.getElementById('speed-table-body');
             
-            if (filteredSpeed.length > 0) {
-                tableBody.innerHTML = filteredSpeed.slice(0, 100).map(d => {
+            if (speedRowsToRender.length > 0) {
+                tableBody.innerHTML = speedRowsToRender.map(d => {
                     const netTime = Math.max(0, d.actRuntime - d.lossTime);
                     const speedVal = netTime > 0 ? (d.actMeters / netTime) : 0;
-                    const planSpeedVal = d.planRuntime > 0 ? (d.planMeters / d.planRuntime) : 0;
+                    const netPlanTime = d.planRuntime * 0.9375;
+                    const planSpeedVal = netPlanTime > 0 ? (d.planMeters / netPlanTime) : 0;
                     const isGood = speedVal >= planSpeedVal;
 
                     return `
@@ -4028,33 +4270,33 @@
                   mc = document.getElementById('station-filter-mc').value, 
                   sh = document.getElementById('station-filter-shift').value;
             
-            const filteredDowntime = rawData.filter(d => (!s || d.isoDate >= s) && (!e || d.isoDate <= e) && (!mc || d.machine === mc) && (!sh || d.shift === sh) && (d.factor.toUpperCase() !== 'PM'));
+            const filteredDowntime = rawData.filter(d => (!s || d.isoDate >= s) && (!e || d.isoDate <= e) && (!mc || cleanStr(d.machine) === cleanStr(mc)) && (!sh || cleanStr(d.shift) === cleanStr(sh)) && (d.factor.toUpperCase() !== 'PM'));
             const filteredWaste = ncpData.filter(d => (!s || d.isoDate >= s) && (!e || d.isoDate <= e) && (!mc || cleanStr(d.machine) === cleanStr(mc)) && (!sh || cleanStr(d.shift) === cleanStr(sh)));
 
             const machineShiftRuntime = {};
             rawData.forEach(d => {
-                const key = `${d.isoDate}_${d.shift}_${d.machine}`;
+                const key = `${d.isoDate}_${cleanStr(d.shift)}_${cleanStr(d.machine)}`;
                 if (!machineShiftRuntime[key] || d.runtime > machineShiftRuntime[key].runtime) {
                     machineShiftRuntime[key] = { runtime: d.runtime, pmTarget: d.pmTarget };
                 }
             });
 
             function getNetRuntime(date, shift, machine) {
-                const key = `${date}_${shift}_${machine}`;
+                const key = `${date}_${cleanStr(shift)}_${cleanStr(machine)}`;
                 const info = machineShiftRuntime[key];
                 return info ? Math.max(0, info.runtime - info.pmTarget) : 0;
             }
 
-            const fForRuntime = rawData.filter(d => (!s || d.isoDate >= s) && (!e || d.isoDate <= e) && (!mc || d.machine === mc) && (!sh || d.shift === sh));
+            const fForRuntime = rawData.filter(d => (!s || d.isoDate >= s) && (!e || d.isoDate <= e) && (!mc || cleanStr(d.machine) === cleanStr(mc)) && (!sh || cleanStr(d.shift) === cleanStr(sh)));
             const uniqueRuntimeGroups = {}; 
             fForRuntime.forEach(d => { 
-                const key = `${d.isoDate}_${d.shift}_${d.machine}`; 
+                const key = `${d.isoDate}_${cleanStr(d.shift)}_${cleanStr(d.machine)}`; 
                 if (!uniqueRuntimeGroups[key]) uniqueRuntimeGroups[key] = getNetRuntime(d.isoDate, d.shift, d.machine);
             });
             const totalRuntime = Object.values(uniqueRuntimeGroups).reduce((a, b) => a + b, 0);
 
             const fForConRaw = ncpData.filter(d => (!s || d.isoDate >= s) && (!e || d.isoDate <= e) && (!mc || cleanStr(d.machine) === cleanStr(mc)) && (!sh || cleanStr(d.shift) === cleanStr(sh)));
-            const uniqueConMap = {}; fForConRaw.forEach(d => { const key = `${d.isoDate}_${d.shift}_${d.machine}`; if (!uniqueConMap[key]) uniqueConMap[key] = d.consumption; });
+            const uniqueConMap = {}; fForConRaw.forEach(d => { const key = `${d.isoDate}_${cleanStr(d.shift)}_${cleanStr(d.machine)}`; if (!uniqueConMap[key]) uniqueConMap[key] = d.consumption; });
             const totalConsumption = Object.values(uniqueConMap).reduce((a, b) => a + b, 0);
 
             const fShortageBase = shortageData.filter(d => 
@@ -4066,17 +4308,17 @@
             const baseValidOrders = fShortageBase.filter(d => d.status === 'ครบจำนวน' || d.status === 'ขาดจำนวน');
             const totalBaseOrdersCount = baseValidOrders.length;
 
-            const targetStations = ['Single C', 'Single B', 'Double', 'Dryend', 'Stacker'];
+            const targetStations = ['Single C', 'Single B', 'Double', 'Dryend', 'Stacker', 'OTHER'];
             let cardsHtml = '';
 
             targetStations.forEach(st => {
                 const cleanSt = cleanStr(st);
                 
-                const dtEntries = filteredDowntime.filter(d => cleanStr(d.stationWaste) === cleanSt);
+                const dtEntries = filteredDowntime.filter(d => cleanSt === 'other' ? (cleanStr(d.stationWaste) === 'other' || (!d.stationWaste && cleanStr(d.factor) === 'other')) : cleanStr(d.stationWaste) === cleanSt);
                 const dtStops = dtEntries.reduce((sum, d) => sum + d.stops, 0);
                 const dtDuration = dtEntries.reduce((sum, d) => sum + d.duration, 0);
                 const dtPercent = totalRuntime > 0 ? (dtDuration / totalRuntime) * 100 : 0;
-                const dtTarget = getStationDowntimeTarget(st) || 6.25;
+                const dtTarget = getStationDowntimeTarget(st) ?? 6.25;
                 const dtTargetMin = totalRuntime * (dtTarget / 100);
                 const dtDiffPercent = dtPercent - dtTarget;
                 const dtDiffMin = dtDuration - dtTargetMin;
@@ -4085,7 +4327,7 @@
                 const ncpEntries = filteredWaste.filter(d => cleanStr(d.station) === cleanSt);
                 const weightNcp = ncpEntries.reduce((sum, d) => sum + d.weightNcp, 0);
                 const ncpPercent = totalConsumption > 0 ? (weightNcp / totalConsumption) * 100 : 0;
-                const ncpTarget = ncpTargets[cleanSt] || 2.00;
+                const ncpTarget = ncpTargets[cleanSt] !== undefined ? ncpTargets[cleanSt] : 2.00;
                 const ncpTargetWeight = totalConsumption * (ncpTarget / 100);
                 const ncpDiffPercent = ncpPercent - ncpTarget;
                 const ncpDiffWeight = weightNcp - ncpTargetWeight;
@@ -4318,10 +4560,10 @@
                 const filtered = rawData.filter(d => 
                     (!s || d.isoDate >= s) && 
                     (!e || d.isoDate <= e) && 
-                    (!mc || d.machine === mc) && 
-                    (!sh || d.shift === sh) && 
+                    (!mc || cleanStr(d.machine) === cleanStr(mc)) && 
+                    (!sh || cleanStr(d.shift) === cleanStr(sh)) && 
                     (d.factor.toUpperCase() !== 'PM') &&
-                    cleanStr(d.stationWaste) === cleanSt
+                    (cleanSt === 'other' ? (cleanStr(d.stationWaste) === 'other' || (!d.stationWaste && cleanStr(d.factor) === 'other')) : cleanStr(d.stationWaste) === cleanSt)
                 );
                 
                 if (filtered.length > 0) {
@@ -4335,7 +4577,7 @@
                             </td>
                             <td class="p-4 text-slate-700 leading-relaxed font-medium">${d.problem || '-'}</td>
                             <td class="p-4 text-slate-600 text-xs font-semibold whitespace-nowrap">${d.operator || '-'}</td>
-                            <td class="p-4 whitespace-nowrap"><span class="px-2.5 py-1 bg-blue-50 text-blue-700 rounded-full text-[9px] uppercase font-bold">${d.factor || '-'}</span></td>
+                            <td class="p-4 whitespace-nowrap"><span class="px-2.5 py-1 bg-blue-50 text-blue-700 rounded-full text-[9px] uppercase font-bold">${formatFactorDisplay(d.factor)}</span></td>
                             <td class="p-4 text-center font-black text-rose-500 text-sm whitespace-nowrap">${d.duration.toLocaleString()} น.</td>
                         </tr>
                     `).join('');
@@ -4477,13 +4719,37 @@
         }
 
         function updateOperatorUI() { 
-            const n = document.getElementById('op-select').value, s = document.getElementById('op-start-date').value, e = document.getElementById('op-end-date').value, img = document.getElementById('op-profile-img'), ph = document.getElementById('op-img-placeholder'); if (!n) return; 
-            const f = rawData.filter(d => d.operator === n && (!s || d.isoDate >= s) && (!e || d.isoDate <= e)); 
-            document.getElementById('op-info-mc').textContent = getMode(f.map(d => d.machine)); document.getElementById('op-info-station').textContent = getMode(f.map(d => d.station)); document.getElementById('op-info-shift').textContent = f.length ? f.sort((a,b)=>new Date(formatToISO(b.date))-new Date(formatToISO(a.date)))[0].shift : "-"; 
-            const url = f.length ? f.find(d => d.imgUrl && d.imgUrl.includes('google'))?.imgUrl : ""; 
+            const n = document.getElementById('op-select').value,
+                  s = document.getElementById('op-start-date').value,
+                  e = document.getElementById('op-end-date').value,
+                  img = document.getElementById('op-profile-img'),
+                  ph = document.getElementById('op-img-placeholder');
+            if (!n) {
+                document.getElementById('op-info-mc').textContent = '-';
+                document.getElementById('op-info-station').textContent = '-';
+                document.getElementById('op-info-shift').textContent = '-';
+                img.classList.add('hidden');
+                ph.classList.remove('hidden');
+                document.getElementById('op-kpi-time').textContent = '0';
+                document.getElementById('op-kpi-count').textContent = '0';
+                document.getElementById('op-table-body').innerHTML = '<tr><td colspan="5" class="p-6 text-center text-slate-400">กรุณาเลือกพนักงานเพื่อดูข้อมูล</td></tr>';
+                if (charts['opTrendChart']) { charts['opTrendChart'].destroy(); delete charts['opTrendChart']; }
+                return;
+            }
+            const cleanN = cleanStr(n);
+            const f = rawData.filter(d => 
+                (d.factor.toUpperCase() !== 'PM') &&
+                d.operator && d.operator.split(/[\n,]+/).map(x => cleanStr(x)).includes(cleanN) &&
+                (!s || d.isoDate >= s) && (!e || d.isoDate <= e)
+            ); 
+            document.getElementById('op-info-mc').textContent = getMode(f.map(d => d.machine));
+            document.getElementById('op-info-station').textContent = getMode(f.map(d => d.station));
+            document.getElementById('op-info-shift').textContent = f.length ? [...f].sort((a,b)=>new Date(formatToISO(b.date))-new Date(formatToISO(a.date)))[0].shift : "-"; 
+            const url = (f.length ? f.find(d => d.imgUrl && d.imgUrl.includes('google'))?.imgUrl : "") || resolveOperatorImage(n, '', '', ''); 
             if (url) { img.src = url; img.classList.remove('hidden'); ph.classList.add('hidden'); } else { img.classList.add('hidden'); ph.classList.remove('hidden'); } 
-            document.getElementById('op-kpi-time').textContent = f.reduce((a,b)=>a+b.duration,0).toLocaleString(); document.getElementById('op-kpi-count').textContent = f.reduce((a,b)=>a+b.stops,0).toLocaleString(); 
-            document.getElementById('op-table-body').innerHTML = f.sort((a,b)=>new Date(formatToISO(b.date))-new Date(formatToISO(a.date))).map(d => `<tr><td class="p-5 font-bold text-slate-700">${d.date}</td><td class="p-5">${d.station}</td><td class="p-5 text-slate-600">${d.problem}</td><td class="p-5 text-center font-black text-rose-500">${d.duration}</td><td class="p-5"><span class="px-3 py-1 bg-slate-100 rounded-full text-[9px] uppercase font-bold text-slate-500">${d.factor}</span></td></tr>`).join(''); 
+            document.getElementById('op-kpi-time').textContent = f.reduce((a,b)=>a+b.duration,0).toLocaleString();
+            document.getElementById('op-kpi-count').textContent = f.reduce((a,b)=>a+b.stops,0).toLocaleString(); 
+            document.getElementById('op-table-body').innerHTML = [...f].sort((a,b)=>new Date(formatToISO(b.date))-new Date(formatToISO(a.date))).map(d => `<tr><td class="p-5 font-bold text-slate-700">${d.date}</td><td class="p-5">${d.station}</td><td class="p-5 text-slate-600">${d.problem}</td><td class="p-5 text-center font-black text-rose-500">${d.duration}</td><td class="p-5"><span class="px-3 py-1 bg-slate-100 rounded-full text-[9px] uppercase font-bold text-slate-500">${formatFactorDisplay(d.factor)}</span></td></tr>`).join('') || '<tr><td colspan="5" class="p-6 text-center text-slate-400">ไม่พบประวัติรายการหยุดเครื่องในช่วงเวลาที่เลือก</td></tr>'; 
             const trend = {}; f.forEach(d => { let k = opTrendMode === 'daily' ? d.date : (opTrendMode === 'weekly' ? `${d.year}-W${d.weekNum.toString().padStart(2,'0')}` : `${d.year}-${d.month.toString().padStart(2,'0')}`); if(!trend[k]) trend[k] = { t:0, c:0 }; trend[k].t += d.duration; trend[k].c += d.stops; }); 
             const labs = Object.keys(trend).sort((a,b) => opTrendMode === 'daily' ? new Date(formatToISO(a)) - new Date(formatToISO(b)) : a.localeCompare(b)); 
             drawChart('opTrendChart', { type: 'line', data: { labels: labs, datasets: [{ data: labs.map(l=>trend[l].t), borderColor: 'rgba(37, 99, 235, 1)', custom: labs.map(l=>trend[l].c) }] }, options: { maintainAspectRatio: false, plugins: { legend: { display: false }, datalabels: { anchor: 'end', align: 'top', formatter: (v,ctx)=>`${v.toLocaleString()}น. / ${ctx.dataset.custom[ctx.dataIndex].toLocaleString()}ค.`, font: { size: 10, weight: 600 }, color: '#334155', offset: 8 } }, scales: { y: { beginAtZero: true, grace: '25%' } } } }); 
@@ -4501,13 +4767,15 @@
 
         function openFactorModal(factorKey) {
             const factorMap = {
-                'man': 'MAN / METHOD',
-                'machine': 'MACHINE',
-                'material': 'MATERIAL',
-                'other': 'OTHER'
+                'man': { match: 'man/method', label: 'MAN / METHOD' },
+                'man/method': { match: 'man/method', label: 'MAN / METHOD' },
+                'machine': { match: 'machine', label: 'MACHINE' },
+                'material': { match: 'material', label: 'MATERIAL' },
+                'other': { match: 'other', label: 'เปลี่ยนลอน (OTHER)' }
             };
 
-            const factorName = factorMap[factorKey] || factorKey.toUpperCase();
+            const fInfo = factorMap[cleanStr(factorKey)] || { match: normFactor(factorKey), label: factorKey.toUpperCase() };
+            const factorName = fInfo.label;
 
             const s = document.getElementById('main-start-date').value;
             const e = document.getElementById('main-end-date').value;
@@ -4519,11 +4787,11 @@
             const filteredData = rawData.filter(d => 
                 (!s || d.isoDate >= s) && 
                 (!e || d.isoDate <= e) && 
-                (!mc || d.machine === mc) && 
+                (!mc || cleanStr(d.machine) === cleanStr(mc)) && 
                 (!selectedStation || cleanStr(d.stationWaste) === cleanStr(selectedStation)) &&
-                (!sh || d.shift === sh) && 
+                (!sh || cleanStr(d.shift) === cleanStr(sh)) && 
                 (d.factor.toUpperCase() !== 'PM') && 
-                cleanStr(d.factor) === cleanStr(factorName) &&
+                normFactor(d.factor) === fInfo.match &&
                 (!sr || d.problem.toLowerCase().includes(sr) || d.operator.toLowerCase().includes(sr) || d.station.toLowerCase().includes(sr) || d.stationWaste.toLowerCase().includes(sr))
             );
 
