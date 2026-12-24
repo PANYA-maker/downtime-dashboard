@@ -1035,6 +1035,37 @@
                         <p class="text-[10px] text-slate-400 font-bold">Speed แผน</p>
                         <p id="speed-plan-speed" class="text-xl font-black text-blue-600">0 ม./นาที</p>
                     </div>
+                    <div>
+                        <p class="text-[10px] text-slate-400 font-bold">ความยาวเฉลี่ย/ออเดอร์</p>
+                        <p id="speed-plan-avg-length" class="text-xl font-black text-indigo-600">0.0 ม.</p>
+                    </div>
+                </div>
+                <div class="pt-2.5 border-t border-slate-100 space-y-1.5 text-[11px]">
+                    <p class="text-[9px] text-slate-400 font-bold uppercase tracking-wider">สัดส่วนตามความยาวแผน (คลิกเพื่อกรอง)</p>
+                    <div id="speed-plan-row-short" onclick="event.stopPropagation(); toggleSpeedOrderPattern('ออเดอร์สั้น')" class="flex items-center justify-between gap-2 px-2 py-1 rounded-lg bg-slate-50 hover:bg-blue-50 transition-colors cursor-pointer" title="คลิกเพื่อกรองเฉพาะออเดอร์สั้น (< 400 ม.)">
+                        <span class="font-bold text-slate-700 whitespace-nowrap">🔹 สั้น (&lt; 400 ม.)</span>
+                        <span class="text-right font-semibold text-slate-600">
+                            <b id="speed-plan-short-count" class="text-slate-800">0</b> <span id="speed-plan-short-pct" class="text-blue-600 font-bold">(0.0%)</span>
+                            <span class="text-slate-300 mx-0.5">|</span>
+                            <span id="speed-plan-short-avg" class="text-indigo-600 font-bold">เฉลี่ย 0.0 ม.</span>
+                        </span>
+                    </div>
+                    <div id="speed-plan-row-medium" onclick="event.stopPropagation(); toggleSpeedOrderPattern('ออเดอร์กลาง')" class="flex items-center justify-between gap-2 px-2 py-1 rounded-lg bg-slate-50 hover:bg-blue-50 transition-colors cursor-pointer" title="คลิกเพื่อกรองเฉพาะออเดอร์กลาง (400-800 ม.)">
+                        <span class="font-bold text-slate-700 whitespace-nowrap">🔸 กลาง (400-800 ม.)</span>
+                        <span class="text-right font-semibold text-slate-600">
+                            <b id="speed-plan-medium-count" class="text-slate-800">0</b> <span id="speed-plan-medium-pct" class="text-blue-600 font-bold">(0.0%)</span>
+                            <span class="text-slate-300 mx-0.5">|</span>
+                            <span id="speed-plan-medium-avg" class="text-indigo-600 font-bold">เฉลี่ย 0.0 ม.</span>
+                        </span>
+                    </div>
+                    <div id="speed-plan-row-long" onclick="event.stopPropagation(); toggleSpeedOrderPattern('ออเดอร์ยาว')" class="flex items-center justify-between gap-2 px-2 py-1 rounded-lg bg-slate-50 hover:bg-blue-50 transition-colors cursor-pointer" title="คลิกเพื่อกรองเฉพาะออเดอร์ยาว (> 800 ม.)">
+                        <span class="font-bold text-slate-700 whitespace-nowrap">🔺 ยาว (&gt; 800 ม.)</span>
+                        <span class="text-right font-semibold text-slate-600">
+                            <b id="speed-plan-long-count" class="text-slate-800">0</b> <span id="speed-plan-long-pct" class="text-blue-600 font-bold">(0.0%)</span>
+                            <span class="text-slate-300 mx-0.5">|</span>
+                            <span id="speed-plan-long-avg" class="text-indigo-600 font-bold">เฉลี่ย 0.0 ม.</span>
+                        </span>
+                    </div>
                 </div>
             </div>
 
@@ -2069,6 +2100,19 @@
             updateSpeedUI();
             const tblSec = document.getElementById('speed-table-section');
             if (tblSec) tblSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function toggleSpeedOrderPattern(pattern) {
+            const otSelect = document.getElementById('speed-filter-order-type');
+            if (!otSelect) return;
+            const matchOpt = Array.from(otSelect.options).find(o => cleanStr(o.value) === cleanStr(pattern));
+            const targetVal = matchOpt ? matchOpt.value : pattern;
+            if (cleanStr(otSelect.value) === cleanStr(targetVal)) {
+                otSelect.value = '';
+            } else {
+                otSelect.value = targetVal;
+            }
+            updateSpeedUI();
         }
         
         function switchPage(p) { 
@@ -4176,6 +4220,43 @@
             document.getElementById('speed-plan-runtime').textContent = planRuntime.toLocaleString(undefined, {maximumFractionDigits: 1}) + ' นาที';
             document.getElementById('speed-plan-deduction').textContent = `(หัก 6.25%: -${planDeduction.toLocaleString(undefined, {maximumFractionDigits: 1})} น.)`;
             document.getElementById('speed-plan-speed').textContent = planSpeed.toFixed(1) + ' ม./นาที';
+            const planAvgLength = planOrders > 0 ? (planMeters / planOrders) : 0;
+            const planAvgEl = document.getElementById('speed-plan-avg-length');
+            if (planAvgEl) planAvgEl.textContent = planAvgLength.toLocaleString(undefined, {minimumFractionDigits: 1, maximumFractionDigits: 1}) + ' ม.';
+
+            const planListBeforeOrderType = speedData.filter(d =>
+                (!s || d.isoDate >= s) &&
+                (!e || d.isoDate <= e) &&
+                (!mc || cleanStr(d.machine) === cleanStr(mc)) &&
+                (!sh || cleanStr(d.shift) === cleanStr(sh)) &&
+                (!st || cleanStr(d.status) === cleanStr(st)) &&
+                cleanStr(d.status) !== 'งานนอกแผน'
+            );
+            const totalPlanAll = planListBeforeOrderType.length;
+            const bucketConfigs = [
+                { key: 'short', pattern: 'ออเดอร์สั้น', items: planListBeforeOrderType.filter(d => d.planMeters < 400) },
+                { key: 'medium', pattern: 'ออเดอร์กลาง', items: planListBeforeOrderType.filter(d => d.planMeters >= 400 && d.planMeters <= 800) },
+                { key: 'long', pattern: 'ออเดอร์ยาว', items: planListBeforeOrderType.filter(d => d.planMeters > 800) }
+            ];
+            bucketConfigs.forEach(b => {
+                const cnt = b.items.length;
+                const pct = totalPlanAll > 0 ? (cnt / totalPlanAll) * 100 : 0;
+                const avg = cnt > 0 ? (b.items.reduce((sum, d) => sum + d.planMeters, 0) / cnt) : 0;
+                const cEl = document.getElementById(`speed-plan-${b.key}-count`);
+                const pEl = document.getElementById(`speed-plan-${b.key}-pct`);
+                const aEl = document.getElementById(`speed-plan-${b.key}-avg`);
+                const rowEl = document.getElementById(`speed-plan-row-${b.key}`);
+                if (cEl) cEl.textContent = cnt.toLocaleString();
+                if (pEl) pEl.textContent = `(${pct.toFixed(1)}%)`;
+                if (aEl) aEl.textContent = `เฉลี่ย ${avg.toLocaleString(undefined, {minimumFractionDigits: 1, maximumFractionDigits: 1})} ม.`;
+                if (rowEl) {
+                    const isActive = ot && cleanStr(ot) === cleanStr(b.pattern);
+                    rowEl.classList.toggle('bg-blue-100/80', isActive);
+                    rowEl.classList.toggle('ring-1', isActive);
+                    rowEl.classList.toggle('ring-blue-400', isActive);
+                    rowEl.classList.toggle('bg-slate-50', !isActive);
+                }
+            });
 
             // 2. การ์ด ผลิต & สัดส่วนเทียบแผน
             const actList = filteredSpeed.filter(d => cleanStr(d.status) !== 'งานค้างแผน');
@@ -4286,7 +4367,7 @@
 
             // 4. กราฟแนวโน้ม Speed แผน เทียบ Speed ผลิต
             const trendPlanMeters = {}, trendPlanTime = {};
-            const trendActMeters = {}, trendActNetTime = {};
+            const trendActMeters = {}, trendActRuntime = {}, trendActLossTime = {};
 
             filteredSpeed.forEach(d => {
                 let k = speedTrendMode === 'daily' ? d.isoDate : (speedTrendMode === 'weekly' ? `${d.year}-W${d.weekNum.toString().padStart(2,'0')}` : `${d.year}-${d.month.toString().padStart(2,'0')}`);
@@ -4297,17 +4378,21 @@
                 }
                 if (cleanStr(d.status) !== 'งานค้างแผน') {
                     trendActMeters[k] = (trendActMeters[k] || 0) + d.actMeters;
-                    trendActNetTime[k] = (trendActNetTime[k] || 0) + Math.max(0, d.actRuntime - d.lossTime);
+                    trendActRuntime[k] = (trendActRuntime[k] || 0) + d.actRuntime;
+                    trendActLossTime[k] = (trendActLossTime[k] || 0) + d.lossTime;
                 }
             });
 
-            const labs = Array.from(new Set([...Object.keys(trendPlanTime), ...Object.keys(trendActNetTime)])).sort();
+            const labs = Array.from(new Set([...Object.keys(trendPlanTime), ...Object.keys(trendActRuntime)])).sort();
             const planSpeeds = labs.map(l => {
                 const totalRuntime = trendPlanTime[l] || 0;
                 const netRuntime = totalRuntime * 0.9375; // หักเวลา 6.25%
                 return netRuntime > 0 ? (trendPlanMeters[l] || 0) / netRuntime : 0;
             });
-            const actSpeeds = labs.map(l => (trendActNetTime[l] || 0) > 0 ? (trendActMeters[l] || 0) / trendActNetTime[l] : 0);
+            const actSpeeds = labs.map(l => {
+                const netTime = Math.max(0, (trendActRuntime[l] || 0) - (trendActLossTime[l] || 0));
+                return netTime > 0 ? (trendActMeters[l] || 0) / netTime : 0;
+            });
 
             drawChart('speedTrendChart', {
                 type: 'line',
